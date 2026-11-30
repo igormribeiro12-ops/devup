@@ -30,6 +30,8 @@ export interface Project {
   technologies: readonly string[];
   features?: readonly string[];
   featured?: boolean;
+  /** Link público do projeto, quando existir. Sem link, o card mostra só o contato. */
+  url?: string;
 }
 
 export interface Faq {
@@ -38,42 +40,86 @@ export interface Faq {
 }
 
 export const HERO = {
-  title: "Sites, sistemas e automações para empresas que querem trabalhar melhor.",
-  lede:
-    "A DevUp transforma necessidades do seu negócio em ferramentas digitais: do site que apresenta a empresa " +
-    "ao sistema que organiza a operação. Você fala direto com quem desenvolve.",
+  title: "Tecnologia que move negócios.",
+  lede: "Desenvolvemos soluções digitais inteligentes para transformar ideias em resultados.",
+  primary: "Conheça nossas soluções",
+  secondary: "Fale com a DevUp",
+} as const;
+
+/** Frases da sequência de rolagem logo depois da abertura. */
+export const STORY = {
+  first: "Ideias que se transformam em tecnologia.",
+  second: ["Desenvolvimento.", "Automação.", "Inteligência."],
+} as const;
+
+export const ABOUT = {
+  title: "Mais que tecnologia. Soluções que evoluem.",
+  text:
+    "A DevUp desenvolve soluções digitais que conectam tecnologia, inteligência e estratégia. Nosso propósito é " +
+    "transformar desafios empresariais em oportunidades por meio de sistemas, automações e experiências digitais.",
+  /** Fatos que já estavam no site: sem números inventados. */
+  facts: [
+    { label: "Contato direto", text: "Você fala com quem desenvolve, do primeiro contato à entrega." },
+    { label: "Sob medida", text: "Cada projeto parte das necessidades da empresa, sem modelos prontos." },
+    { label: "Evolução contínua", text: "Manutenção e melhorias depois da entrega, conforme o negócio cresce." },
+  ],
 } as const;
 
 export const SERVICES: readonly Service[] = [
   {
-    id: "servico-sites",
-    title: "Sites institucionais",
-    shortLabel: "Sites institucionais e landing pages",
-    summary: "Um site rápido e bem estruturado para apresentar a empresa, ser encontrado no Google e gerar contatos.",
-    includes: ["Sites institucionais", "Landing pages", "Sites personalizados"],
-  },
-  {
     id: "servico-sistemas",
-    title: "Sistemas web",
-    shortLabel: "Sistemas web e painéis",
-    summary: "Sistemas feitos para a rotina da sua empresa, acessíveis no navegador, com controle de quem vê o quê.",
+    title: "Desenvolvimento de Sistemas",
+    shortLabel: "Sistemas",
+    summary: "Soluções personalizadas para otimizar processos, organizar operações e atender necessidades empresariais.",
     includes: ["Sistemas sob medida", "Painéis administrativos", "Áreas restritas"],
   },
   {
+    id: "servico-ia",
+    title: "Inteligência Artificial",
+    shortLabel: "Inteligência artificial",
+    summary: "Agentes inteligentes, assistentes virtuais e aplicações de IA para melhorar processos e experiências.",
+    includes: ["Agentes inteligentes", "Assistentes virtuais", "Aplicações de IA"],
+  },
+  {
     id: "servico-automacao",
-    title: "Automação de processos",
-    shortLabel: "Automação e integrações",
-    summary: "Menos tarefas manuais: dados que fluem sozinhos entre formulários, planilhas, sistemas e avisos.",
+    title: "Automação Empresarial",
+    shortLabel: "Automação",
+    summary: "Integrações e fluxos automatizados para reduzir tarefas repetitivas e aumentar a eficiência.",
     includes: ["Fluxos automáticos", "Integrações com APIs", "Notificações"],
   },
   {
+    id: "servico-sites",
+    title: "Desenvolvimento Web",
+    shortLabel: "Web",
+    summary: "Sites institucionais, landing pages, plataformas e aplicações web modernas.",
+    includes: ["Sites institucionais", "Landing pages", "Sites personalizados"],
+  },
+  {
     id: "servico-sob-medida",
-    title: "Sob medida e manutenção",
-    shortLabel: "Soluções sob medida e manutenção",
-    summary: "Ferramentas específicas para necessidades que não cabem em um produto pronto, e evolução depois da entrega.",
+    title: "Soluções Digitais",
+    shortLabel: "Soluções digitais",
+    summary: "Projetos tecnológicos personalizados para diferentes necessidades.",
     includes: ["Soluções sob medida", "Manutenção", "Evolução contínua"],
   },
 ];
+
+export const PILLARS: readonly Step[] = [
+  { title: "Estratégia", text: "Entendemos os desafios antes de desenvolver as soluções." },
+  { title: "Inovação", text: "Aplicamos tecnologias modernas para criar experiências inteligentes." },
+  { title: "Personalização", text: "Cada solução é pensada de acordo com as necessidades do negócio." },
+  { title: "Evolução", text: "Desenvolvemos ferramentas preparadas para acompanhar o crescimento empresarial." },
+];
+
+export const IMPACT = {
+  lines: ["Seu próximo nível", "começa com", "uma ideia."],
+} as const;
+
+export const CONTACT = {
+  title: "Vamos construir algo novo?",
+  text:
+    "Tem um desafio, uma ideia ou um projeto em mente? Vamos conversar sobre como a tecnologia pode ajudar seu " +
+    "negócio a evoluir.",
+} as const;
 
 export const PROBLEMS: readonly Problem[] = [
   {

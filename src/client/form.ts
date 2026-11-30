@@ -84,11 +84,30 @@ export function setupLeadForm(): void {
   });
   fields.descricao.addEventListener("input", updateCounter);
 
+  function markValid(name: LeadField, valid: boolean): void {
+    fields[name].closest(".field")?.classList.toggle("is-valid", valid);
+  }
+
+  /** Confere um campo sozinho ao sair dele, sem acusar erro em campo ainda vazio. */
+  function checkField(name: LeadField): void {
+    const input = fields[name];
+    if (!input.value.trim()) {
+      markValid(name, false);
+      return;
+    }
+    const result = parseLead(read());
+    const error = result.ok ? undefined : result.errors[name];
+    setError(name, error);
+    markValid(name, !error);
+  }
+
   for (const name of REQUIRED) {
     const input = fields[name];
     input.addEventListener(input instanceof HTMLSelectElement ? "change" : "input", () => {
       if (input.hasAttribute("aria-invalid")) setError(name, undefined);
+      if (input instanceof HTMLSelectElement) checkField(name);
     });
+    input.addEventListener("blur", () => checkField(name));
   }
 
   form.addEventListener("submit", (event) => {
@@ -108,13 +127,19 @@ export function setupLeadForm(): void {
 
     const result = parseLead(read());
     if (!result.ok) {
-      for (const name of REQUIRED) setError(name, result.errors[name]);
+      for (const name of REQUIRED) {
+        setError(name, result.errors[name]);
+        markValid(name, !result.errors[name]);
+      }
       const first = REQUIRED.find((name) => result.errors[name]);
       if (first) fields[first].focus();
       return;
     }
 
-    for (const name of REQUIRED) setError(name, undefined);
+    for (const name of REQUIRED) {
+      setError(name, undefined);
+      markValid(name, true);
+    }
     lastSent = now;
     const link = whatsappLink(leadMessage(result.lead));
     window.open(link, "_blank", "noopener,noreferrer");

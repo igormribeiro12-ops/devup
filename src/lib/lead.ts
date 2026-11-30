@@ -1,6 +1,6 @@
 import { cleanLine, cleanText, formatPhone } from "./sanitize";
 
-export const SOLUCOES = ["Site", "Landing page", "Sistema web", "Automação", "Manutenção", "Outro"] as const;
+export const SOLUCOES = ["Site", "Landing page", "Sistema web", "Automação", "Inteligência artificial", "Manutenção", "Outro"] as const;
 export type Solucao = (typeof SOLUCOES)[number];
 
 export const LIMITS = { nome: 80, empresa: 80, whatsapp: 16, email: 120, descricao: 1000 } as const;

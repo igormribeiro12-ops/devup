@@ -7,7 +7,18 @@ Site institucional estático, escrito em TypeScript e gerado no build com Vite.
 - `index.html`, `politica-de-privacidade.html` e `404.html` são só cascas com dois marcadores (`<!--head-->` e `<!--app-->`).
 - O conteúdo de cada página é gerado por `src/render/*.ts` durante o build e vira HTML estático.
 - Textos ficam em `src/content.ts` e dados fixos (WhatsApp, domínio) em `src/config.ts`.
-- O único código que roda no navegador é o formulário (`src/client/`).
+- Código do navegador em `src/client/`:
+  - `form.ts`: formulário de orçamento (monta a mensagem e abre o WhatsApp).
+  - `nav.ts`: cabeçalho, link da seção atual e menu mobile.
+  - `motion.ts`: animações (GSAP + ScrollTrigger) e rolagem suave (Lenis). Só é baixado na página inicial.
+  - `scene/logo.ts`: símbolo da logo em 3D (Three.js), gerado a partir das formas de `public/img/logo.svg`.
+    Só é baixado se o navegador tiver WebGL com GPU; senão fica a logo em SVG.
+
+## Animações e acessibilidade
+
+- Sem JavaScript, com `prefers-reduced-motion` ou sem WebGL, todo o conteúdo aparece normalmente (sem animações de entrada, sem 3D).
+- Nada começa escondido sem a classe `motion` no `<html>`, adicionada só quando as animações estão ativas.
+- A CSP continua estrita: as bibliotecas mexem em estilos só pelo CSSOM (`element.style`), o que a CSP permite.
 
 ## Comandos
 
