@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://devup-ivory.vercel.app/sitemap.xml
+Sitemap: https://devup-mu.vercel.app/sitemap.xml
