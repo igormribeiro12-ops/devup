@@ -1,9 +1,7 @@
-import { setupLeadForm } from "./form";
 import { setupNav } from "./nav";
 
 document.documentElement.classList.add("js");
 
-setupLeadForm();
 const nav = setupNav();
 
 // Animações e 3D só na página inicial; as outras páginas não baixam esse código.

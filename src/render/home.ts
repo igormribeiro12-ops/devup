@@ -14,8 +14,7 @@ import {
   STORY,
   type Project,
 } from "../content";
-import { html, safeUrl, type SafeHtml } from "../lib/html";
-import { LIMITS, SOLUCOES } from "../lib/lead";
+import { html, type SafeHtml } from "../lib/html";
 import { whatsappLink } from "../lib/whatsapp";
 import { externalLink, renderFooter, renderHead, renderHeader, type NavLink, type RenderedPage } from "./layout";
 
@@ -101,22 +100,58 @@ function story(): SafeHtml {
     </section>`;
 }
 
+/**
+ * Sobre: o conteúdo vive dentro da tela de um celular e rola por dentro dela.
+ * O texto é HTML de verdade (lido por buscadores e leitores de tela); sem animação,
+ * a tela vira uma área rolável comum.
+ */
 function about(): SafeHtml {
   return html`
     <section class="section about" id="sobre" data-section="sobre" aria-labelledby="sobre-titulo">
-      <div class="wrap about-grid">
-        ${sectionHead({ index: "01", label: "Sobre a DevUp", id: "sobre-titulo", title: ABOUT.title })}
-        <div class="about-body">
-          <p class="about-text" data-reveal>${ABOUT.text}</p>
-          <dl class="facts">
-            ${ABOUT.facts.map(
-              (f, i) => html`
-            <div class="fact" data-reveal>
-              <dt><span>${two(i + 1)}</span>${f.label}</dt>
-              <dd>${f.text}</dd>
-            </div>`,
-            )}
-          </dl>
+      <div class="phone-stage">
+        <div class="wrap phone-layout">
+          <div class="phone-aside">
+            <p class="label"><span>01</span>Sobre a DevUp</p>
+            <p class="phone-hint">Role para navegar pela tela.</p>
+          </div>
+
+          <div class="phone" data-phone>
+            <div class="phone-body">
+              <div class="phone-screen" tabindex="0" role="region" aria-label="Sobre a DevUp">
+                <div class="phone-status" aria-hidden="true">
+                  <span>10:00</span><span class="phone-island"></span><span class="phone-signal"><i></i><i></i><i></i></span>
+                </div>
+                <div class="phone-splash" aria-hidden="true"><img src="/img/logo-d.svg" alt="" width="72" height="72"></div>
+                <div class="phone-content" data-phone-content>
+                  <div class="phone-appbar" aria-hidden="true">
+                    <img src="/img/logo-d.svg" alt="" width="22" height="22"><span>Dev<b>Up</b></span>
+                  </div>
+                  <h2 id="sobre-titulo" class="phone-title">${ABOUT.title}</h2>
+                  <p class="phone-text">${ABOUT.text}</p>
+                  <dl class="phone-facts">
+                    ${ABOUT.facts.map(
+                      (f, i) => html`
+                    <div class="phone-fact" data-phone-fact>
+                      <dt><span>${two(i + 1)}</span>${f.label}</dt>
+                      <dd>${f.text}</dd>
+                    </div>`,
+                    )}
+                  </dl>
+                  <p class="phone-sub">Nossas soluções</p>
+                  <ul class="phone-list">
+                    ${SERVICES.map(
+                      (sv, i) => html`<li><a href="#${sv.id}"><span>${two(i + 1)}</span>${sv.title}<i aria-hidden="true">›</i></a></li>`,
+                    )}
+                  </ul>
+                  <a class="btn btn-primary btn-block phone-cta" href="#contato">${HERO.secondary}</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <ol class="phone-steps" aria-hidden="true">
+            ${ABOUT.facts.map((f, i) => html`<li data-phone-step><span>${two(i + 1)}</span>${f.label}</li>`)}
+          </ol>
         </div>
       </div>
     </section>`;
@@ -326,25 +361,13 @@ function impact(): SafeHtml {
     </section>`;
 }
 
-interface FieldOptions {
-  name: "nome" | "empresa" | "whatsapp" | "email";
-  label: string;
-  type: "text" | "tel" | "email";
-  autocomplete: string;
-  required: boolean;
-  inputmode?: "tel" | "email";
-  placeholder?: string;
-}
-
-function inputField(o: FieldOptions): SafeHtml {
-  const errorId = `erro-${o.name}`;
-  return html`
-    <div class="field">
-      <label for="f-${o.name}">${o.label}${o.required ? null : html` <span class="opt">opcional</span>`}</label>
-      <input id="f-${o.name}" name="${o.name}" type="${o.type}" autocomplete="${o.autocomplete}"
-        maxlength="${LIMITS[o.name]}"${o.required ? html` required aria-describedby="${errorId}"` : null}${o.inputmode ? html` inputmode="${o.inputmode}"` : null}${o.placeholder ? html` placeholder="${o.placeholder}"` : null}>
-      ${o.required ? html`<p class="field-error" id="${errorId}" hidden></p>` : null}
-    </div>`;
+/** Botão fixo do WhatsApp no canto da tela. */
+function whatsappFloat(): SafeHtml {
+  return externalLink(
+    whatsappLink(),
+    html`<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg><span class="sr-only">Conversar no WhatsApp</span>`,
+    "wa-float",
+  );
 }
 
 function contact(): SafeHtml {
@@ -355,7 +378,10 @@ function contact(): SafeHtml {
           <p class="label" data-reveal><span>07</span>Contato</p>
           <h2 id="contato-titulo" class="display" data-reveal="words">${words(CONTACT.title)}</h2>
           <p class="contact-lede" data-reveal>${CONTACT.text}</p>
+          <p data-reveal>${externalLink(whatsappLink(), html`Conversar no WhatsApp ${ARROW}`, "btn btn-primary btn-lg")}</p>
+        </div>
 
+        <div class="contact-side">
           <ul class="channels" data-reveal>
             <li>
               <span class="channel-k">WhatsApp</span>
@@ -371,57 +397,6 @@ function contact(): SafeHtml {
             ${NEXT_STEPS.map((s, i) => html`<li><span class="next-n">${two(i + 1)}</span><span><strong>${s.title}</strong> ${s.text}</span></li>`)}
           </ol>
         </div>
-
-        <form class="form" id="form-orcamento" novalidate aria-labelledby="form-titulo" data-reveal>
-          <h3 id="form-titulo">Solicitar orçamento</h3>
-          <p class="form-intro">Preencha o formulário e a mensagem chega pronta no nosso WhatsApp.</p>
-          <noscript>
-            <p class="form-status is-error">O formulário precisa de JavaScript. Fale com a gente direto pelo ${externalLink(whatsappLink(), "WhatsApp")}.</p>
-          </noscript>
-
-          <fieldset disabled>
-            <legend class="sr-only">Dados do projeto</legend>
-            <div class="hp" aria-hidden="true">
-              <label for="f-site">Não preencha este campo</label>
-              <input id="f-site" name="site" type="text" tabindex="-1" autocomplete="off">
-            </div>
-
-            <div class="form-row">
-              ${inputField({ name: "nome", label: "Nome", type: "text", autocomplete: "name", required: true })}
-              ${inputField({ name: "empresa", label: "Empresa", type: "text", autocomplete: "organization", required: false })}
-            </div>
-            <div class="form-row">
-              ${inputField({ name: "whatsapp", label: "WhatsApp", type: "tel", inputmode: "tel", autocomplete: "tel-national", required: true, placeholder: "(00) 00000-0000" })}
-              ${inputField({ name: "email", label: "E-mail", type: "email", inputmode: "email", autocomplete: "email", required: true })}
-            </div>
-
-            <div class="field">
-              <label for="f-solucao">Qual solução você procura?</label>
-              <select id="f-solucao" name="solucao" required aria-describedby="erro-solucao">
-                <option value="" selected disabled>Selecione</option>
-                ${SOLUCOES.map((s) => html`<option>${s}</option>`)}
-              </select>
-              <p class="field-error" id="erro-solucao" hidden></p>
-            </div>
-
-            <div class="field">
-              <label for="f-descricao">Descrição do projeto</label>
-              <textarea id="f-descricao" name="descricao" required maxlength="${LIMITS.descricao}" rows="5"
-                placeholder="Conte um pouco sobre a empresa e o que você precisa."
-                aria-describedby="erro-descricao contador-descricao"></textarea>
-              <p class="counter" id="contador-descricao">0 / ${LIMITS.descricao}</p>
-              <p class="field-error" id="erro-descricao" hidden></p>
-            </div>
-
-            <button class="btn btn-primary btn-lg btn-block" type="submit">Enviar pelo WhatsApp ${ARROW}</button>
-            <p class="privacy-note">
-              Nada do que você digitar é salvo neste site. Ao enviar, abrimos o WhatsApp com a mensagem pronta e
-              você decide se envia. <a href="${safeUrl("/politica-de-privacidade")}">Política de privacidade</a>.
-            </p>
-          </fieldset>
-
-          <div class="form-status" id="form-status" role="status" hidden></div>
-        </form>
       </div>
     </section>`;
 }
@@ -459,7 +434,7 @@ export function renderHome(): RenderedPage {
     head: renderHead({
       title: "DevUp | Tecnologia que move negócios",
       description:
-        "A DevUp desenvolve sistemas, soluções de inteligência artificial, automações e sites sob medida para empresas. Orçamento pelo WhatsApp.",
+        "A DevUp desenvolve sistemas, soluções de inteligência artificial, automações e sites sob medida para empresas. Fale pelo WhatsApp.",
       path: "/",
       jsonLd: JSON_LD,
     }),
@@ -470,6 +445,7 @@ export function renderHome(): RenderedPage {
       <main id="conteudo">
         ${hero()}${story()}${about()}${services()}${challenges()}${projects()}${process()}${pillars()}${faq()}${impact()}${contact()}
       </main>
-      ${renderFooter()}`,
+      ${renderFooter()}
+      ${whatsappFloat()}`,
   };
 }

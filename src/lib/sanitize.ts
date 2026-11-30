@@ -1,5 +1,5 @@
 /**
- * Limpeza de texto digitado pelo usuário.
+ * Caracteres invisíveis e de controle.
  * Remove caracteres de controle e de formatação invisíveis, incluindo os de inversão
  * de direção (bidi), usados para disfarçar conteúdo ("Trojan Source").
  *
@@ -26,29 +26,4 @@ const INVISIBLE = new RegExp(`[${INVISIBLE_RANGES.map(([a, b]) => (a === b ? ch(
 
 export function stripInvisible(value: string): string {
   return value.replace(INVISIBLE, "");
-}
-
-/** Uma linha: espaços e quebras viram um espaço só. */
-export function cleanLine(value: string, max: number): string {
-  return stripInvisible(value.normalize("NFC")).replace(/\s+/g, " ").trim().slice(0, max);
-}
-
-/** Texto longo: mantém quebras de linha, no máximo uma linha em branco seguida. */
-export function cleanText(value: string, max: number): string {
-  return stripInvisible(value.normalize("NFC").replace(/\r\n?/g, "\n"))
-    .replace(/[ \t]+/g, " ")
-    .replace(/ *\n */g, "\n")
-    .replace(/\n{3,}/g, "\n\n")
-    .trim()
-    .slice(0, max);
-}
-
-/** Máscara de telefone brasileiro: (00) 0000-0000 ou (00) 00000-0000. */
-export function formatPhone(value: string): string {
-  const d = value.replace(/\D/g, "").slice(0, 11);
-  if (d.length === 0) return "";
-  if (d.length <= 2) return `(${d}`;
-  if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
-  if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
-  return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
 }

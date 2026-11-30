@@ -8,7 +8,6 @@ Site institucional estático, escrito em TypeScript e gerado no build com Vite.
 - O conteúdo de cada página é gerado por `src/render/*.ts` durante o build e vira HTML estático.
 - Textos ficam em `src/content.ts` e dados fixos (WhatsApp, domínio) em `src/config.ts`.
 - Código do navegador em `src/client/`:
-  - `form.ts`: formulário de orçamento (monta a mensagem e abre o WhatsApp).
   - `nav.ts`: cabeçalho, link da seção atual e menu mobile.
   - `motion.ts`: animações (GSAP + ScrollTrigger) e rolagem suave (Lenis). Só é baixado na página inicial.
   - `scene/logo.ts`: símbolo da logo em 3D (Three.js), gerado a partir das formas de `public/img/logo.svg`.
@@ -35,7 +34,7 @@ npm run preview   # serve dist/ com os mesmos cabeçalhos de segurança da Verce
 - **HTML seguro por padrão**: o template `html\`\`` escapa tudo que é interpolado. HTML cru exige `trustedHtml()`.
 - **Links validados**: `safeUrl()` bloqueia `javascript:`, `data:` e domínios sem HTTPS.
 - **CSP estrita** (`vercel.json`): só recursos do próprio site, sem scripts nem estilos inline, com Trusted Types obrigatório. Nenhum terceiro é carregado, nem as fontes.
-- **Formulário**: entrada limpa de caracteres invisíveis/bidi, tamanhos limitados, solução validada contra lista fixa, campo isca e espera entre envios. Nada é salvo nem enviado a servidor.
+- **Contato**: não há formulário; os botões abrem o WhatsApp com número fixo e mensagem codificada. Nada é salvo nem enviado a servidor.
 - **Testes de segurança** em `tests/`: XSS, URLs perigosas, cabeçalhos das páginas geradas e varredura do código atrás de caracteres invisíveis ("Trojan Source").
 - **Dependências**: versões exatas (`.npmrc`), `npm ci` no deploy, `npm audit` no `check`.
 

@@ -222,7 +222,7 @@ export const FAQ: readonly Faq[] = [
 ];
 
 export const NEXT_STEPS: readonly { title: string; text: string }[] = [
-  { title: "Você envia a solicitação", text: "com as informações principais." },
+  { title: "Você chama no WhatsApp", text: "e conta o que precisa." },
   { title: "A DevUp entra em contato", text: "para entender melhor a necessidade." },
   { title: "Você recebe a proposta", text: "com escopo e investimento." },
 ];

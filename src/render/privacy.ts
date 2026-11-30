@@ -3,7 +3,7 @@ import { html } from "../lib/html";
 import { whatsappLink } from "../lib/whatsapp";
 import { externalLink, renderFooter, renderHead, renderHeader, type RenderedPage } from "./layout";
 
-const UPDATED = "11 de novembro de 2026";
+const UPDATED = "29 de novembro de 2026";
 
 export function renderPrivacy(): RenderedPage {
   return {
@@ -28,18 +28,17 @@ export function renderPrivacy(): RenderedPage {
             <li>Não usa cookies.</li>
             <li>Não usa ferramentas de análise, rastreamento ou anúncios.</li>
             <li>Não carrega fontes, scripts ou imagens de outros servidores.</li>
-            <li>Não salva em banco de dados o que você digita no formulário.</li>
+            <li>Não tem formulários nem salva dados de visitantes.</li>
           </ul>
 
-          <h2>Formulário de orçamento</h2>
+          <h2>Contato pelo WhatsApp</h2>
           <p>
-            O formulário funciona inteiramente no seu navegador. Ao clicar em enviar, ele monta uma mensagem com os dados
-            preenchidos (nome, empresa, WhatsApp, e-mail, tipo de solução e descrição) e abre o WhatsApp. Nada é enviado
-            para a DevUp até que você mesmo toque em enviar no WhatsApp.
+            O site não tem formulário: os botões de contato apenas abrem uma conversa no WhatsApp. Nada é enviado
+            para a DevUp até que você mesmo mande a mensagem.
           </p>
           <p>
-            A partir daí, a conversa segue as regras do WhatsApp (Meta). Usamos essas informações apenas para responder
-            ao seu pedido e preparar a proposta, e não as repassamos a terceiros.
+            A partir daí, a conversa segue as regras do WhatsApp (Meta). Usamos as informações que você enviar apenas
+            para responder ao seu pedido e preparar a proposta, e não as repassamos a terceiros.
           </p>
 
           <h2>Serviços de terceiros</h2>

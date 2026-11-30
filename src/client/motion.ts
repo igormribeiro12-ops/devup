@@ -177,7 +177,7 @@ const DESKTOP: Keys = {
   approach: { y: 0, cam: 6.8, ry: 0.55, rx: -0.12 },
   first: { x: 0.44, cam: 10, ry: -0.5, rx: 0.08, rz: 0.04 },
   second: { x: -0.52, y: 0.02, cam: 12, ry: 0.8, rx: 0.3, rz: -0.1, light: 1.7 },
-  exit: { x: 0, y: 0.25, cam: 24, ry: 2, rx: 0.1, rz: 0, light: 0.5, opacity: 0 },
+  exit: { x: 0, y: 0, cam: 30, ry: 0, rx: 0, rz: 0, light: 0.6, opacity: 0 },
 };
 
 const MOBILE: Keys = {
@@ -185,7 +185,7 @@ const MOBILE: Keys = {
   approach: { y: 0.2, cam: 8.5, ry: 0.5, rx: -0.12 },
   first: { y: 0.4, cam: 10.5, ry: -0.45, rx: 0.08 },
   second: { y: 0.4, cam: 10, ry: 0.9, rx: 0.3, rz: -0.1, light: 1.7 },
-  exit: { y: 0.5, cam: 24, ry: 2, rx: 0.1, rz: 0, light: 0.5, opacity: 0 },
+  exit: { x: 0, y: 0, cam: 30, ry: 0, rx: 0, rz: 0, light: 0.6, opacity: 0 },
 };
 
 function setupStory(input: SceneInput): void {
@@ -216,6 +216,51 @@ function setupStory(input: SceneInput): void {
       .to(P, { ...k.exit, duration: 0.2, ease: "power2.in" }, 0.8)
       .fromTo(".story-meter span", { scaleX: 0 }, { scaleX: 1, duration: 1 }, 0);
   });
+}
+
+/**
+ * Sobre dentro do celular: o aparelho entra inclinado, abre com o "D" (o símbolo que
+ * acabou de se afastar na sequência anterior) e o conteúdo rola dentro da tela.
+ */
+function setupPhone(): void {
+  const section = document.getElementById("sobre");
+  const body = section?.querySelector<HTMLElement>(".phone-body");
+  const screen = section?.querySelector<HTMLElement>(".phone-screen");
+  const content = section?.querySelector<HTMLElement>("[data-phone-content]");
+  const splash = section?.querySelector<HTMLElement>(".phone-splash");
+  if (!section || !body || !screen || !content || !splash) return;
+  const box: HTMLElement = screen;
+  const inner: HTMLElement = content;
+  const facts = [...content.querySelectorAll<HTMLElement>("[data-phone-fact]")];
+  const steps = [...section.querySelectorAll<HTMLElement>("[data-phone-step]")];
+  const distance = (): number => Math.max(0, screen.scrollHeight - screen.clientHeight);
+
+  /** Marca ao lado o tópico que está no centro da tela do celular (nenhum durante a abertura). */
+  function markSteps(self: ScrollTrigger): void {
+    const y = -Number(gsap.getProperty(inner, "y"));
+    let active = -1;
+    if (self.progress > 0.14) {
+      facts.forEach((f, i) => {
+        if (f.offsetTop + f.offsetHeight / 2 - y < box.clientHeight * 0.7) active = i;
+      });
+    }
+    steps.forEach((s, i) => s.classList.toggle("is-active", i === active));
+  }
+
+  gsap.fromTo(
+    body,
+    { rotateX: 38, rotateZ: -5, y: 140, scale: 0.84 },
+    { rotateX: 0, rotateZ: 0, y: 0, scale: 1, ease: "none", scrollTrigger: { trigger: section, start: "top bottom", end: "top top", scrub: 1 } },
+  );
+
+  const tl = gsap.timeline({
+    defaults: { ease: "none" },
+    scrollTrigger: { trigger: section, start: "top top", end: "bottom bottom", scrub: 1, invalidateOnRefresh: true, onUpdate: markSteps },
+  });
+  tl.to(splash.querySelector("img") ?? splash, { scale: 0.55, opacity: 0, duration: 0.08, ease: "power2.in" }, 0.02)
+    .to(splash, { opacity: 0, duration: 0.06 }, 0.07)
+    .fromTo(content, { y: 0 }, { y: () => -distance(), duration: 0.76 }, 0.13)
+    .to(body, { scale: 0.94, rotateX: -8, duration: 0.1 }, 0.9);
 }
 
 function setupImpact(input: SceneInput): void {
@@ -295,6 +340,7 @@ export function setupMotion(nav: NavApi): void {
     }
 
     setupStory(input);
+    setupPhone();
     setupImpact(input);
     setupReveals();
     setupParallax();
