@@ -54,7 +54,7 @@ function loader(): SafeHtml {
   return html`
     <div class="loader" aria-hidden="true">
       <div class="loader-inner">
-        <img src="/img/logo.svg" alt="" width="56" height="56">
+        <img src="/img/logo-d.svg" alt="" width="56" height="56">
         <span class="loader-bar"><span></span></span>
       </div>
     </div>`;
@@ -70,7 +70,7 @@ function stage(): SafeHtml {
 function hero(): SafeHtml {
   return html`
     <section class="hero" id="inicio" data-section="inicio" aria-labelledby="hero-titulo">
-      <div class="hero-mark" aria-hidden="true"><img src="/img/logo.svg" alt="" width="240" height="240"></div>
+      <div class="hero-mark" aria-hidden="true"><img src="/img/logo-d.svg" alt="" width="240" height="240"></div>
       <div class="wrap hero-inner">
         <p class="eyebrow" data-intro>Desenvolvimento · Inteligência artificial · Automação</p>
         <h1 id="hero-titulo" class="hero-title" data-intro="words">${words(HERO.title)}</h1>
@@ -434,7 +434,7 @@ const JSON_LD = {
       "@id": `${SITE.origin}/#empresa`,
       name: SITE.name,
       url: `${SITE.origin}/`,
-      logo: `${SITE.origin}/img/logo.svg`,
+      logo: `${SITE.origin}/img/logo-d.svg`,
       image: `${SITE.origin}/img/projetos/site-devup.webp`,
       slogan: SITE.slogan,
       description: SITE.description,

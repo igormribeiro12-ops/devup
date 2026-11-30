@@ -1,7 +1,7 @@
 /**
  * Símbolo "D" da DevUp em 3D.
  *
- * A geometria sai das mesmas formas de /img/logo.svg:
+ * A geometria sai das mesmas formas de /img/logo-d.svg:
  * - faixa: barra superior com corte inclinado, arco e base ("M390 377H690A207 237.5 ...")
  * - diagonal: paralelogramo que forma a haste ("M487 543H697L488 852H278Z")
  * Cada forma é extrudada com chanfro; o degradê ciano → azul vem de cores por vértice.

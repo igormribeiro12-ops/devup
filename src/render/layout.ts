@@ -27,7 +27,7 @@ export function renderHead(meta: PageMeta): SafeHtml {
     <meta name="color-scheme" content="dark">
     <meta name="robots" content="${meta.noindex ? "noindex" : "index, follow"}">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+    <link rel="icon" href="/img/logo-d.svg" type="image/svg+xml">
     <noscript><link rel="stylesheet" href="/noscript.css"></noscript>
     ${meta.noindex
       ? null
@@ -53,7 +53,7 @@ export function externalLink(href: string, label: HtmlValue, className?: string)
 function brand(): SafeHtml {
   return html`
     <a class="brand" href="/" aria-label="${SITE.name}, página inicial">
-      <img src="/img/logo.svg" alt="" width="32" height="32">
+      <img src="/img/logo-d.svg" alt="" width="32" height="32">
       <span class="brand-name" aria-hidden="true">Dev<span>Up</span></span>
     </a>`;
 }
