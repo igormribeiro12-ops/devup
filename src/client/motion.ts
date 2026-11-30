@@ -127,15 +127,6 @@ function setupParallax(): void {
     );
   }
 
-  const depth = document.querySelector("[data-depth]");
-  if (depth) {
-    const tl = gsap.timeline({ scrollTrigger: { trigger: depth, start: "top bottom", end: "bottom top", scrub: 1 } });
-    // z repete a profundidade do CSS: o GSAP assume o transform inteiro do elemento.
-    tl.fromTo(".plane-1", { y: 50, z: 0 }, { y: -20, z: 0, ease: "none" }, 0)
-      .fromTo(".plane-2", { y: 90, z: 70 }, { y: -50, z: 70, ease: "none" }, 0)
-      .fromTo(".plane-3", { y: 140, z: 140 }, { y: -90, z: 140, ease: "none" }, 0);
-  }
-
   // Linha do processo preenche conforme a rolagem.
   gsap.fromTo(
     ".steps-line span",
@@ -182,10 +173,10 @@ interface Keys {
 }
 
 const DESKTOP: Keys = {
-  hero: { x: 0, y: 0.32, scale: 1, rx: 0, ry: 0, rz: 0, cam: 16, light: 1, opacity: 1 },
+  hero: { x: 0, y: 0.36, scale: 1, rx: 0, ry: 0, rz: 0, cam: 17.5, light: 1, opacity: 1 },
   approach: { y: 0, cam: 6.8, ry: 0.55, rx: -0.12 },
-  first: { x: 0.44, cam: 9, ry: -0.5, rx: 0.08, rz: 0.04 },
-  second: { x: -0.5, y: 0.02, cam: 9.6, ry: 0.9, rx: 0.32, rz: -0.12, light: 1.7 },
+  first: { x: 0.44, cam: 10, ry: -0.5, rx: 0.08, rz: 0.04 },
+  second: { x: -0.52, y: 0.02, cam: 12, ry: 0.8, rx: 0.3, rz: -0.1, light: 1.7 },
   exit: { x: 0, y: 0.25, cam: 24, ry: 2, rx: 0.1, rz: 0, light: 0.5, opacity: 0 },
 };
 

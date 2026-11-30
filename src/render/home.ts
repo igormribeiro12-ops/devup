@@ -70,10 +70,9 @@ function stage(): SafeHtml {
 function hero(): SafeHtml {
   return html`
     <section class="hero" id="inicio" data-section="inicio" aria-labelledby="hero-titulo">
-      <div class="hero-grid-bg" aria-hidden="true"></div>
       <div class="hero-mark" aria-hidden="true"><img src="/img/logo.svg" alt="" width="240" height="240"></div>
       <div class="wrap hero-inner">
-        <p class="eyebrow" data-intro><span class="dot" aria-hidden="true"></span>Desenvolvimento · Inteligência artificial · Automação</p>
+        <p class="eyebrow" data-intro>Desenvolvimento · Inteligência artificial · Automação</p>
         <h1 id="hero-titulo" class="hero-title" data-intro="words">${words(HERO.title)}</h1>
         <div class="hero-foot">
           <p class="lede" data-intro>${HERO.lede}</p>
@@ -118,13 +117,6 @@ function about(): SafeHtml {
             </div>`,
             )}
           </dl>
-        </div>
-        <div class="about-visual" aria-hidden="true" data-depth>
-          <div class="planes">
-            <div class="plane plane-1"></div>
-            <div class="plane plane-2"></div>
-            <div class="plane plane-3"><img src="/img/logo.svg" alt="" width="72" height="72"></div>
-          </div>
         </div>
       </div>
     </section>`;
@@ -371,7 +363,7 @@ function contact(): SafeHtml {
             </li>
             <li>
               <span class="channel-k">Instagram</span>
-              ${externalLink(SITE.instagram, html`@devup______ ${ARROW}`, "channel-v")}
+              ${externalLink(SITE.instagram, html`@devupsolutions_ ${ARROW}`, "channel-v")}
             </li>
           </ul>
 

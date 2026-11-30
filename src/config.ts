@@ -7,7 +7,7 @@ export const SITE = {
   whatsappNumber: "5594991067008",
   whatsappDisplay: "+55 94 99106-7008",
   phoneSchema: "+55-94-99106-7008",
-  instagram: "https://www.instagram.com/devup______/",
+  instagram: "https://www.instagram.com/devupsolutions_/",
   defaultQuote: "Olá, gostaria de um orçamento",
   year: 2026,
 } as const;
