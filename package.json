@@ -11,7 +11,8 @@
     "test": "vitest run",
     "check": "npm run typecheck && npm run test && npm audit --audit-level=moderate",
     "build": "npm run typecheck && npm run test && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "package:hostinger": "npm run build && cp deploy/hostinger/.htaccess dist/ && rm -f devup-site-hostinger.zip && cd dist && zip -qr -X ../devup-site-hostinger.zip . -x '*.DS_Store'"
   },
   "devDependencies": {
     "@fontsource-variable/inter-tight": "5.3.0",

@@ -27,7 +27,15 @@ npm run dev       # servidor de desenvolvimento
 npm run check     # tipos + testes + npm audit
 npm run build     # tipos + testes + build em dist/ (o build falha se um teste falhar)
 npm run preview   # serve dist/ com os mesmos cabeçalhos de segurança da Vercel
+npm run package:hostinger  # build + .htaccess → devup-site-hostinger.zip (extrair em public_html)
 ```
+
+## Hospedagem
+
+- Produção: Hostinger, em https://devupsolutions.com.br. O `.htaccess` (em `deploy/hostinger/`) repete os
+  cabeçalhos do `vercel.json`, força HTTPS, redireciona `www`, tira o `.html` das URLs e serve o `404.html`.
+- O domínio fica em `src/config.ts` (`origin`) e em `public/robots.txt`, `public/sitemap.xml`,
+  `public/llms.txt` e `public/.well-known/security.txt`.
 
 ## Segurança
 

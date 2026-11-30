@@ -40,7 +40,12 @@ export function renderHead(meta: PageMeta): SafeHtml {
     <meta property="og:title" content="${meta.title}">
     <meta property="og:description" content="${meta.description}">
     <meta property="og:image" content="${OG_IMAGE}">
-    <meta name="twitter:card" content="summary_large_image">`}
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="800">
+    <meta property="og:image:alt" content="Site da DevUp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="${meta.title}">
+    <meta name="twitter:description" content="${meta.description}">`}
     ${meta.jsonLd ? html`<script type="application/ld+json">${jsonForScript(meta.jsonLd)}</script>` : null}
   `;
 }

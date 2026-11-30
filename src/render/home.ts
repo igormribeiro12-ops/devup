@@ -419,6 +419,15 @@ const JSON_LD = {
       sameAs: [SITE.instagram],
     },
     {
+      "@type": "FAQPage",
+      "@id": `${SITE.origin}/#duvidas`,
+      mainEntity: FAQ.map((f) => ({
+        "@type": "Question",
+        name: f.question,
+        acceptedAnswer: { "@type": "Answer", text: f.answer },
+      })),
+    },
+    {
       "@type": "WebSite",
       "@id": `${SITE.origin}/#site`,
       url: `${SITE.origin}/`,
@@ -432,9 +441,9 @@ const JSON_LD = {
 export function renderHome(): RenderedPage {
   return {
     head: renderHead({
-      title: "DevUp | Tecnologia que move negócios",
+      title: "DevUp | Sistemas, IA, automação e sites para empresas",
       description:
-        "A DevUp desenvolve sistemas, soluções de inteligência artificial, automações e sites sob medida para empresas. Fale pelo WhatsApp.",
+        "Sistemas web sob medida, inteligência artificial, automação de processos e criação de sites para empresas. Fale direto com quem desenvolve pelo WhatsApp.",
       path: "/",
       jsonLd: JSON_LD,
     }),

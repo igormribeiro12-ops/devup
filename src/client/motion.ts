@@ -118,8 +118,9 @@ function revealPassed(): void {
   }
 }
 
-function setupParallax(): void {
-  for (const img of document.querySelectorAll<HTMLElement>("[data-parallax]")) {
+function setupParallax(lite: boolean): void {
+  // Parallax das imagens fica de fora em aparelhos mais modestos.
+  for (const img of lite ? [] : document.querySelectorAll<HTMLElement>("[data-parallax]")) {
     gsap.fromTo(
       img,
       { yPercent: -5 },
@@ -316,44 +317,70 @@ export function setupMotion(nav: NavApi): void {
   }
 
   root.classList.add("motion");
+  const finePointer = matchMedia("(pointer: fine)").matches;
 
-  try {
-    const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
-    lenis.on("scroll", ScrollTrigger.update);
-    gsap.ticker.add((time) => lenis.raf(time * 1000));
-    gsap.ticker.lagSmoothing(0);
-    nav.setSmoothScroll({
-      scrollTo: (el, offset) => lenis.scrollTo(el, { offset, duration: 1.4 }),
-      stop: () => lenis.stop(),
-      start: () => lenis.start(),
-    });
-
-    if (matchMedia("(pointer: fine)").matches) {
-      window.addEventListener(
-        "pointermove",
-        (e) => {
-          input.pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
-          input.pointer.y = (e.clientY / window.innerHeight) * 2 - 1;
-        },
-        { passive: true },
-      );
+  // Rolagem suave só com mouse/trackpad: no toque o Lenis não muda nada e só gasta CPU.
+  if (finePointer) {
+    try {
+      const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+      lenis.on("scroll", ScrollTrigger.update);
+      gsap.ticker.add((time) => lenis.raf(time * 1000));
+      nav.setSmoothScroll({
+        scrollTo: (el, offset) => lenis.scrollTo(el, { offset, duration: 1.4 }),
+        stop: () => lenis.stop(),
+        start: () => lenis.start(),
+      });
+    } catch (err) {
+      console.error(err);
     }
-
-    setupStory(input);
-    setupPhone();
-    setupImpact(input);
-    setupReveals();
-    setupParallax();
-    setupTilt();
-    ScrollTrigger.refresh();
-    revealPassed();
-  } catch (err) {
-    // Se algo falhar, nada fica escondido.
-    console.error(err);
-    root.classList.remove("motion");
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        input.pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+        input.pointer.y = (e.clientY / window.innerHeight) * 2 - 1;
+      },
+      { passive: true },
+    );
   }
+  gsap.ticker.lagSmoothing(0);
 
   void intro(input, sceneReady);
+  void setupScroll(input, lite);
+}
+
+/** Espera o navegador ficar livre: cada etapa vira uma tarefa curta em vez de uma longa. */
+function idle(): Promise<void> {
+  return new Promise((resolve) => {
+    if ("requestIdleCallback" in window) window.requestIdleCallback(() => resolve(), { timeout: 300 });
+    else setTimeout(resolve, 16);
+  });
+}
+
+/** Monta as animações ligadas à rolagem em etapas, depois que a abertura já começou. */
+async function setupScroll(input: SceneInput, lite: boolean): Promise<void> {
+  const steps: (() => void)[] = [
+    () => setupStory(input),
+    setupPhone,
+    () => setupImpact(input),
+    setupReveals,
+    () => setupParallax(lite),
+    setupTilt,
+    () => {
+      ScrollTrigger.refresh();
+      revealPassed();
+    },
+  ];
+  for (const step of steps) {
+    await idle();
+    try {
+      step();
+    } catch (err) {
+      // Se algo falhar, nada fica escondido.
+      console.error(err);
+      root.classList.remove("motion");
+      return;
+    }
+  }
 }
 
 async function intro(input: SceneInput, sceneReady: Promise<boolean>): Promise<void> {
