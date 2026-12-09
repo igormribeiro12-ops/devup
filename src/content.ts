@@ -56,12 +56,17 @@ export const ABOUT = {
   title: "Mais que tecnologia. Soluções que evoluem.",
   /** Parágrafos de "Nossa história". */
   story: [
-    "A DevUp nasceu da vontade de levar tecnologia de verdade para empresas que querem crescer: sistemas, " +
-      "automações e sites feitos sob medida, e não adaptados de modelos prontos.",
-    "Desenvolvemos soluções digitais que conectam tecnologia, inteligência e estratégia. Nosso propósito é " +
-      "transformar desafios empresariais em oportunidades por meio de sistemas, automações e experiências digitais.",
-    "Trabalhamos perto de cada cliente: você fala direto com quem desenvolve, acompanha cada etapa e continua " +
-      "contando com a gente depois que o projeto vai ao ar.",
+    "A DevUp nasceu com um propósito claro: colocar tecnologia de qualidade ao alcance de empresas de todos os " +
+      "tamanhos. Em vez de soluções genéricas, criamos sistemas, automações e sites sob medida, desenhados a partir " +
+      "de como cada negócio realmente funciona.",
+    "Hoje nossa atuação vai do desenvolvimento web à inteligência artificial e à consultoria em cibersegurança. " +
+      "Mudam as ferramentas, mas o compromisso é o mesmo: transformar desafios reais em soluções que simplificam a " +
+      "rotina e geram resultado.",
+    "Acreditamos tanto no que construímos que usamos também. A gestão de clientes, contratos e financeiro da própria " +
+      "DevUp roda em um sistema feito pela nossa equipe, com o mesmo padrão de segurança e desempenho que entregamos " +
+      "a cada cliente.",
+    "Aqui, você fala direto com quem desenvolve. Acompanhamos cada etapa de perto e seguimos ao seu lado depois da " +
+      "entrega, evoluindo a solução conforme o negócio cresce. Do zero ao digital, junto com você.",
   ],
 } as const;
 
