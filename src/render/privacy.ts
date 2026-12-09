@@ -3,7 +3,7 @@ import { html } from "../lib/html";
 import { whatsappLink } from "../lib/whatsapp";
 import { externalLink, renderFooter, renderHead, renderHeader, type RenderedPage } from "./layout";
 
-const UPDATED = "29 de novembro de 2026";
+const UPDATED = "9 de dezembro de 2026";
 
 export function renderPrivacy(): RenderedPage {
   return {
@@ -43,7 +43,7 @@ export function renderPrivacy(): RenderedPage {
 
           <h2>Serviços de terceiros</h2>
           <ul>
-            <li><strong>Vercel</strong>: hospeda o site e pode registrar dados técnicos de acesso (como endereço IP) para segurança e funcionamento.</li>
+            <li><strong>Hostinger</strong>: hospeda o site e pode registrar dados técnicos de acesso (como endereço IP) para segurança e funcionamento.</li>
             <li><strong>WhatsApp</strong> e <strong>Instagram</strong>: só são acessados quando você clica nos links correspondentes.</li>
           </ul>
 

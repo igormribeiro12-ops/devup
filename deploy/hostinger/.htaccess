@@ -39,7 +39,7 @@ ErrorDocument 404 /404.html
   Header always set X-Permitted-Cross-Domain-Policies "none"
 
   # Versão em Markdown para agentes de IA
-  Header always set Link "</llms.txt>; rel=\"alternate\"; type=\"text/markdown\""
+  Header always set Link '</llms.txt>; rel="alternate"; type="text/markdown"'
   Header always merge Vary "Accept"
 
   # Cache: arquivos com hash no nome por 1 ano; imagens por 30 dias; HTML sempre revalida.

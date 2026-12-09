@@ -9,7 +9,7 @@ import { describe, expect, it } from "vitest";
 import { INVISIBLE_RANGES } from "../src/lib/sanitize";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const SCAN = ["src", "tests", "public", "index.html", "politica-de-privacidade.html", "404.html", "vite.config.ts", "vercel.json", "package.json", "tsconfig.json"];
+const SCAN = ["src", "tests", "public", "index.html", "politica-de-privacidade.html", "termos-de-uso.html", "404.html", "vite.config.ts", "vercel.json", "package.json", "tsconfig.json"];
 const TEXT = /\.(ts|html|css|json|txt|xml|svg)$/;
 
 function files(path: string): string[] {
