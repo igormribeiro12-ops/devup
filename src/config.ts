@@ -3,7 +3,7 @@ export const SITE = {
   name: "DevUp",
   origin: "https://devupsolutions.com.br",
   slogan: "Do zero ao digital.",
-  description: "Sistemas web sob medida, inteligência artificial, automação de processos e criação de sites para empresas.",
+  description: "Sistemas web sob medida, inteligência artificial, automação de processos, cibersegurança e criação de sites para empresas.",
   whatsappNumber: "5594991067008",
   whatsappDisplay: "+55 94 99106-7008",
   phoneSchema: "+55-94-99106-7008",

@@ -101,58 +101,27 @@ function story(): SafeHtml {
     </section>`;
 }
 
-/**
- * Sobre: o conteúdo vive dentro da tela de um celular e rola por dentro dela.
- * O texto é HTML de verdade (lido por buscadores e leitores de tela); sem animação,
- * a tela vira uma área rolável comum.
- */
+/** Sobre: nossa história e o que nos diferencia. */
 function about(): SafeHtml {
   return html`
     <section class="section about" id="sobre" data-section="sobre" aria-labelledby="sobre-titulo">
-      <div class="phone-stage">
-        <div class="wrap phone-layout">
-          <div class="phone-aside">
-            <p class="label"><span>01</span>Sobre a DevUp</p>
-            <p class="phone-hint">Role para navegar pela tela.</p>
+      <div class="wrap">
+        ${sectionHead({ index: "01", label: "Sobre a DevUp", id: "sobre-titulo", title: ABOUT.title })}
+        <div class="about-grid">
+          <div class="about-story">
+            <h3 class="about-kicker" data-reveal>Nossa história</h3>
+            ${ABOUT.story.map((t) => html`<p data-reveal>${t}</p>`)}
+            <a class="btn btn-primary btn-lg about-cta" href="#contato" data-reveal>${HERO.secondary} ${ARROW}</a>
           </div>
-
-          <div class="phone" data-phone>
-            <div class="phone-body">
-              <div class="phone-screen" tabindex="0" role="region" aria-label="Sobre a DevUp">
-                <div class="phone-status" aria-hidden="true">
-                  <span>10:00</span><span class="phone-island"></span><span class="phone-signal"><i></i><i></i><i></i></span>
-                </div>
-                <div class="phone-splash" aria-hidden="true"><img src="/img/logo-d.svg" alt="" width="72" height="72"></div>
-                <div class="phone-content" data-phone-content>
-                  <div class="phone-appbar" aria-hidden="true">
-                    <img src="/img/logo-d.svg" alt="" width="22" height="22"><span>Dev<b>Up</b></span>
-                  </div>
-                  <h2 id="sobre-titulo" class="phone-title">${ABOUT.title}</h2>
-                  <p class="phone-text">${ABOUT.text}</p>
-                  <dl class="phone-facts">
-                    ${ABOUT.facts.map(
-                      (f, i) => html`
-                    <div class="phone-fact" data-phone-fact>
-                      <dt><span>${two(i + 1)}</span>${f.label}</dt>
-                      <dd>${f.text}</dd>
-                    </div>`,
-                    )}
-                  </dl>
-                  <p class="phone-sub">Nossas soluções</p>
-                  <ul class="phone-list">
-                    ${SERVICES.map(
-                      (sv, i) => html`<li><a href="#${sv.id}"><span>${two(i + 1)}</span>${sv.title}<i aria-hidden="true">›</i></a></li>`,
-                    )}
-                  </ul>
-                  <a class="btn btn-primary btn-block phone-cta" href="#contato">${HERO.secondary}</a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <ol class="phone-steps" aria-hidden="true">
-            ${ABOUT.facts.map((f, i) => html`<li data-phone-step><span>${two(i + 1)}</span>${f.label}</li>`)}
-          </ol>
+          <dl class="about-facts">
+            ${ABOUT.facts.map(
+              (f, i) => html`
+            <div class="about-fact" data-reveal>
+              <dt><span>${two(i + 1)}</span>${f.label}</dt>
+              <dd>${f.text}</dd>
+            </div>`,
+            )}
+          </dl>
         </div>
       </div>
     </section>`;
@@ -173,6 +142,9 @@ const SERVICE_ART: Readonly<Record<string, SafeHtml>> = {
   "servico-sites": html`
     <rect x="12" y="22" width="96" height="76" rx="8"/><path d="M12 38h96"/><circle cx="22" cy="30" r="2"/><circle cx="29" cy="30" r="2"/>
     <path d="M24 54h44M24 64h30" class="accent"/><rect x="24" y="76" width="22" height="9" rx="4"/><path d="M78 70l14 6-6 2-2 6z"/>`,
+  "servico-ciberseguranca": html`
+    <path d="M60 14 96 28v28c0 24-15 40-36 50-21-10-36-26-36-50V28z"/><path d="M60 26 86 36v20c0 17-10 29-26 37" class="faint"/>
+    <rect x="47" y="56" width="26" height="21" rx="3" class="accent"/><path d="M52 56v-6a8 8 0 0 1 16 0v6"/><path d="M60 64v5"/>`,
   "servico-sob-medida": html`
     <path d="M60 18 98 38 60 58 22 38z" class="accent"/><path d="M22 58l38 20 38-20"/><path d="M22 78l38 20 38-20" class="faint"/>`,
 };

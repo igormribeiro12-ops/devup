@@ -219,51 +219,6 @@ function setupStory(input: SceneInput): void {
   });
 }
 
-/**
- * Sobre dentro do celular: o aparelho entra inclinado, abre com o "D" (o símbolo que
- * acabou de se afastar na sequência anterior) e o conteúdo rola dentro da tela.
- */
-function setupPhone(): void {
-  const section = document.getElementById("sobre");
-  const body = section?.querySelector<HTMLElement>(".phone-body");
-  const screen = section?.querySelector<HTMLElement>(".phone-screen");
-  const content = section?.querySelector<HTMLElement>("[data-phone-content]");
-  const splash = section?.querySelector<HTMLElement>(".phone-splash");
-  if (!section || !body || !screen || !content || !splash) return;
-  const box: HTMLElement = screen;
-  const inner: HTMLElement = content;
-  const facts = [...content.querySelectorAll<HTMLElement>("[data-phone-fact]")];
-  const steps = [...section.querySelectorAll<HTMLElement>("[data-phone-step]")];
-  const distance = (): number => Math.max(0, screen.scrollHeight - screen.clientHeight);
-
-  /** Marca ao lado o tópico que está no centro da tela do celular (nenhum durante a abertura). */
-  function markSteps(self: ScrollTrigger): void {
-    const y = -Number(gsap.getProperty(inner, "y"));
-    let active = -1;
-    if (self.progress > 0.14) {
-      facts.forEach((f, i) => {
-        if (f.offsetTop + f.offsetHeight / 2 - y < box.clientHeight * 0.7) active = i;
-      });
-    }
-    steps.forEach((s, i) => s.classList.toggle("is-active", i === active));
-  }
-
-  gsap.fromTo(
-    body,
-    { rotateX: 38, rotateZ: -5, y: 140, scale: 0.84 },
-    { rotateX: 0, rotateZ: 0, y: 0, scale: 1, ease: "none", scrollTrigger: { trigger: section, start: "top bottom", end: "top top", scrub: 1 } },
-  );
-
-  const tl = gsap.timeline({
-    defaults: { ease: "none" },
-    scrollTrigger: { trigger: section, start: "top top", end: "bottom bottom", scrub: 1, invalidateOnRefresh: true, onUpdate: markSteps },
-  });
-  tl.to(splash.querySelector("img") ?? splash, { scale: 0.55, opacity: 0, duration: 0.08, ease: "power2.in" }, 0.02)
-    .to(splash, { opacity: 0, duration: 0.06 }, 0.07)
-    .fromTo(content, { y: 0 }, { y: () => -distance(), duration: 0.76 }, 0.13)
-    .to(body, { scale: 0.94, rotateX: -8, duration: 0.1 }, 0.9);
-}
-
 function setupImpact(input: SceneInput): void {
   const P = input.impact;
   gsap.set(P, { x: 0, y: -0.15, scale: 1, rx: 0.25, ry: -1.3, rz: 0.05, cam: 20, light: 0.4, opacity: 0 });
@@ -360,7 +315,6 @@ function idle(): Promise<void> {
 async function setupScroll(input: SceneInput, lite: boolean): Promise<void> {
   const steps: (() => void)[] = [
     () => setupStory(input),
-    setupPhone,
     () => setupImpact(input),
     setupReveals,
     () => setupParallax(lite),

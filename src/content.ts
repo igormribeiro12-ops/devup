@@ -54,9 +54,15 @@ export const STORY = {
 
 export const ABOUT = {
   title: "Mais que tecnologia. Soluções que evoluem.",
-  text:
-    "A DevUp desenvolve soluções digitais que conectam tecnologia, inteligência e estratégia. Nosso propósito é " +
-    "transformar desafios empresariais em oportunidades por meio de sistemas, automações e experiências digitais.",
+  /** Parágrafos de "Nossa história". */
+  story: [
+    "A DevUp nasceu da vontade de levar tecnologia de verdade para empresas que querem crescer: sistemas, " +
+      "automações e sites feitos sob medida, e não adaptados de modelos prontos.",
+    "Desenvolvemos soluções digitais que conectam tecnologia, inteligência e estratégia. Nosso propósito é " +
+      "transformar desafios empresariais em oportunidades por meio de sistemas, automações e experiências digitais.",
+    "Trabalhamos perto de cada cliente: você fala direto com quem desenvolve, acompanha cada etapa e continua " +
+      "contando com a gente depois que o projeto vai ao ar.",
+  ],
   /** Fatos que já estavam no site: sem números inventados. */
   facts: [
     { label: "Contato direto", text: "Você fala com quem desenvolve, do primeiro contato à entrega." },
@@ -93,6 +99,13 @@ export const SERVICES: readonly Service[] = [
     shortLabel: "Web",
     summary: "Sites institucionais, landing pages, plataformas e aplicações web modernas.",
     includes: ["Sites institucionais", "Landing pages", "Sites personalizados"],
+  },
+  {
+    id: "servico-ciberseguranca",
+    title: "Consultoria em Cibersegurança",
+    shortLabel: "Cibersegurança",
+    summary: "Avaliação de riscos e orientação para proteger sistemas, sites e dados da empresa contra ataques e vazamentos.",
+    includes: ["Diagnóstico de segurança", "Proteção de dados e acessos", "Boas práticas e LGPD"],
   },
   {
     id: "servico-sob-medida",

@@ -1,6 +1,6 @@
 # DevUp
 
-> A DevUp desenvolve soluções digitais sob medida para empresas: sistemas web, inteligência artificial, automação de processos e desenvolvimento web (sites institucionais e landing pages). Atende empresas de diferentes segmentos no Brasil, com contato direto com quem desenvolve.
+> A DevUp desenvolve soluções digitais sob medida para empresas: sistemas web, inteligência artificial, automação de processos, consultoria em cibersegurança e desenvolvimento web (sites institucionais e landing pages). Atende empresas de diferentes segmentos no Brasil, com contato direto com quem desenvolve.
 
 ## Soluções
 
@@ -8,6 +8,7 @@
 - Inteligência Artificial: agentes inteligentes, assistentes virtuais e aplicações de IA para melhorar processos e experiências.
 - Automação Empresarial: integrações e fluxos automatizados para reduzir tarefas repetitivas e aumentar a eficiência (fluxos automáticos, integrações com APIs, notificações).
 - Desenvolvimento Web: sites institucionais, landing pages, plataformas e aplicações web modernas.
+- Consultoria em Cibersegurança: avaliação de riscos e orientação para proteger sistemas, sites e dados da empresa contra ataques e vazamentos (diagnóstico de segurança, proteção de dados e acessos, boas práticas e LGPD).
 - Soluções Digitais: projetos tecnológicos personalizados, manutenção e evolução contínua.
 
 ## Como trabalhamos

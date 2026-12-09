@@ -389,112 +389,19 @@ main { position: relative; z-index: 1; overflow-x: clip; }
 .section-head { display: grid; gap: 24px; max-width: 980px; margin-bottom: clamp(48px, 7vw, 96px); }
 .section-text { max-width: 52ch; color: var(--ink-2); font-size: clamp(1.05rem, 1.3vw, 1.15rem); }
 
-/* Sobre: conteúdo dentro de um celular */
-.about { padding: var(--section-y) 0; }
-.phone-layout { display: grid; justify-items: center; gap: 40px; }
-.phone-aside { display: grid; gap: 14px; justify-items: center; text-align: center; }
-.phone-hint { display: none; color: var(--muted); font-size: 0.95rem; max-width: 22ch; }
-.phone-steps { display: none; }
-
-.phone {
-  --pw: min(340px, 82vw);
-  width: var(--pw);
-  aspect-ratio: 9 / 19.5;
-  perspective: 1600px;
-}
-.phone-body {
-  position: relative; height: 100%;
-  padding: 11px;
-  border-radius: calc(var(--pw) * 0.15);
-  background: linear-gradient(145deg, #3a404b, #14171d 38%, #262b33 70%, #0c0e12);
-  box-shadow:
-    inset 0 0 0 1.5px rgba(255, 255, 255, 0.14),
-    inset 0 0 0 3px #050608,
-    0 50px 90px -40px rgba(0, 0, 0, 0.9);
-  transform-style: preserve-3d;
-}
-/* Botões laterais */
-.phone-body::before, .phone-body::after {
-  content: ""; position: absolute; width: 3px; border-radius: 2px; background: #2a2f38;
-}
-.phone-body::before { left: -3px; top: 22%; height: 9%; box-shadow: 0 calc(var(--pw) * 0.22) 0 #2a2f38; }
-.phone-body::after { right: -3px; top: 28%; height: 14%; }
-
-.phone-screen {
-  position: relative; height: 100%;
-  overflow-y: auto; overscroll-behavior: contain;
-  border-radius: calc(var(--pw) * 0.12);
-  background: #07080b;
-  scrollbar-width: none;
-}
-.phone-screen::-webkit-scrollbar { display: none; }
-.phone-status {
-  position: sticky; top: 0; z-index: 3;
-  display: flex; align-items: center; justify-content: space-between;
-  height: 46px; padding: 0 26px;
-  background: linear-gradient(#07080b 70%, rgba(7, 8, 11, 0));
-  font: 600 0.78rem/1 var(--font); color: var(--ink);
-}
-.phone-island { width: 32%; height: 26px; border-radius: 999px; background: #000; }
-.phone-signal { display: inline-flex; align-items: flex-end; gap: 2px; height: 11px; }
-.phone-signal i { width: 3px; background: var(--ink); border-radius: 1px; }
-.phone-signal i:nth-child(1) { height: 5px; }
-.phone-signal i:nth-child(2) { height: 8px; }
-.phone-signal i:nth-child(3) { height: 11px; }
-
-.phone-splash { display: none; }
-.phone-content { display: grid; gap: 22px; padding: 10px 22px 34px; }
-.phone-appbar { display: flex; align-items: center; gap: 8px; padding-bottom: 14px; border-bottom: 1px solid var(--line); font-weight: 650; letter-spacing: -0.03em; }
-.phone-appbar b { color: var(--accent); font-weight: 650; }
-.phone-title {
-  font-size: calc(var(--pw) * 0.098); font-weight: 650;
-  line-height: 0.95; letter-spacing: -0.04em; text-transform: uppercase;
-}
-.phone-text { color: var(--ink-2); font-size: 0.98rem; line-height: 1.55; }
-.phone-facts { display: grid; gap: 10px; }
-.phone-fact { display: grid; gap: 6px; padding: 16px; border: 1px solid var(--line-strong); border-radius: 18px; background: var(--surface); }
-.phone-fact dt { display: flex; gap: 10px; font-weight: 600; }
-.phone-fact dt span { font: 500 0.72rem/1.9 var(--mono); color: var(--accent); }
-.phone-fact dd { color: var(--muted); font-size: 0.92rem; }
-.phone-sub { margin-top: 8px; font: 500 0.72rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-.phone-list { list-style: none; padding: 0; margin-top: -10px; border-top: 1px solid var(--line); }
-.phone-list a {
-  display: flex; align-items: center; gap: 12px; padding: 15px 2px;
-  border-bottom: 1px solid var(--line);
-  color: var(--ink); text-decoration: none; font-weight: 560; font-size: 0.98rem;
-}
-.phone-list a span { font: 500 0.72rem/1 var(--mono); color: var(--accent); }
-.phone-list a i { margin-left: auto; font-style: normal; color: var(--muted); font-size: 1.2rem; }
-.phone-list a:hover { color: var(--accent-2); }
-.phone-cta { margin-top: 4px; }
-
+/* Sobre: nossa história */
+.about-grid { display: grid; gap: clamp(40px, 6vw, 96px); }
+.about-story { display: grid; gap: 20px; align-content: start; max-width: 58ch; }
+.about-kicker { font: 500 0.74rem/1.4 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.about-story p { color: var(--ink-2); font-size: clamp(1.05rem, 1.3vw, 1.15rem); line-height: 1.6; }
+.about-cta { justify-self: start; margin-top: 12px; }
+.about-facts { display: grid; gap: 12px; align-content: start; }
+.about-fact { display: grid; gap: 8px; padding: clamp(20px, 2.4vw, 28px); border: 1px solid var(--line-strong); border-radius: var(--radius-lg); background: var(--surface); }
+.about-fact dt { display: flex; gap: 12px; font-size: 1.15rem; font-weight: 600; letter-spacing: -0.02em; }
+.about-fact dt span { font: 500 0.75rem/2.1 var(--mono); color: var(--accent); }
+.about-fact dd { color: var(--muted); }
 @media (min-width: 960px) {
-  .phone-layout { grid-template-columns: 1fr auto 1fr; align-items: center; gap: 64px; }
-  .phone-aside { justify-items: start; text-align: left; }
-  .phone-steps {
-    display: grid; gap: 22px; justify-self: end;
-    list-style: none; padding: 0; border-left: 1px solid var(--line-strong);
-  }
-  .phone-steps li { display: flex; gap: 12px; padding-left: 20px; margin-left: -1px; border-left: 1px solid transparent; color: var(--muted); transition: color .4s, border-color .4s; }
-  .phone-steps li span { font: 500 0.75rem/1.9 var(--mono); }
-  .phone-steps li.is-active { color: var(--ink); border-left-color: var(--accent); }
-  .phone-steps li.is-active span { color: var(--accent); }
-}
-
-/* Com animação: a seção fica presa e o conteúdo rola dentro da tela. */
-.motion .about { height: 340vh; padding: 0; }
-.motion .phone-stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; align-items: center; padding-top: var(--header-h); }
-.motion .phone { --pw: min(340px, 82vw, calc((100svh - var(--header-h) - 64px) * 0.4615)); }
-.motion .phone-screen { overflow: hidden; }
-.motion .phone-hint { display: block; }
-.motion .phone-splash {
-  position: absolute; inset: 0; z-index: 2;
-  display: grid; place-items: center;
-  background: #07080b;
-}
-.motion .phone-splash img { width: 30%; height: auto; }
-@media (max-width: 959px) {
-  .motion .phone-aside { display: none; }
+  .about-grid { grid-template-columns: 1.15fr 1fr; align-items: start; }
 }
 
 /* Soluções */
