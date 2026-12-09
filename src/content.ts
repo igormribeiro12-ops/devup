@@ -9,13 +9,6 @@ export interface Service {
   shortLabel: string;
 }
 
-export interface Problem {
-  question: string;
-  today: string;
-  approach: string;
-  result: string;
-}
-
 export interface Step {
   title: string;
   text: string;
@@ -160,33 +153,6 @@ export const CONTACT = {
     "Tem um desafio, uma ideia ou um projeto em mente? Vamos conversar sobre como a tecnologia pode ajudar seu " +
     "negócio a evoluir.",
 } as const;
-
-export const PROBLEMS: readonly Problem[] = [
-  {
-    question: "Sua empresa perde tempo com processos manuais?",
-    today: "Tarefas repetitivas, retrabalho e informações digitadas várias vezes.",
-    approach: "Mapeamos o processo, definimos o que pode ser automatizado e construímos as integrações.",
-    result: "Um fluxo automático, mais rápido e com menos erros.",
-  },
-  {
-    question: "Seus clientes não encontram sua empresa na internet?",
-    today: "Pouca visibilidade e nenhum lugar oficial para apresentar a empresa.",
-    approach: "Entendemos seu público, planejamos o conteúdo e criamos um site rápido e otimizado para buscadores.",
-    result: "Uma presença digital profissional que gera contatos.",
-  },
-  {
-    question: "Informações espalhadas em planilhas e mensagens?",
-    today: "Dados em lugares diferentes, difíceis de encontrar e de acompanhar.",
-    approach: "Levantamos quem precisa de quais informações e desenvolvemos um sistema com telas, permissões e relatórios.",
-    result: "Tudo centralizado em um só lugar, acessível de qualquer dispositivo.",
-  },
-  {
-    question: "Suas ferramentas não conversam entre si?",
-    today: "Sistemas isolados que obrigam a copiar dados de um lugar para outro.",
-    approach: "Avaliamos as ferramentas e APIs disponíveis e implementamos integrações seguras e monitoradas.",
-    result: "Ferramentas conectadas, com dados sincronizados automaticamente.",
-  },
-];
 
 export const STEPS: readonly Step[] = [
   { title: "Conversa", text: "Entendemos o seu negócio e o que você precisa resolver." },

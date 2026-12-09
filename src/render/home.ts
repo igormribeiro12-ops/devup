@@ -7,7 +7,6 @@ import {
   IMPACT,
   NEXT_STEPS,
   PILLARS,
-  PROBLEMS,
   PROJECTS,
   SERVICES,
   STEPS,
@@ -166,34 +165,6 @@ function services(): SafeHtml {
             <ul class="tech-list" aria-labelledby="tecnologias">${TECHNOLOGIES.map(techItem)}</ul>
             <ul class="tech-list" aria-hidden="true">${TECHNOLOGIES.map(techItem)}</ul>
           </div>
-        </div>
-      </div>
-    </section>`;
-}
-
-function challenges(): SafeHtml {
-  return html`
-    <section class="section challenges" id="desafios" data-section="solucoes" aria-labelledby="desafios-titulo">
-      <div class="wrap">
-        ${sectionHead({
-          index: "↳",
-          label: "Na prática",
-          id: "desafios-titulo",
-          title: "Problemas que resolvemos.",
-          text: "Alguns cenários comuns e o caminho que seguimos para resolvê-los.",
-        })}
-        <div class="challenge-list">
-          ${PROBLEMS.map(
-            (p) => html`
-          <article class="challenge" data-reveal>
-            <h3>${p.question}</h3>
-            <dl>
-              <div><dt>Hoje</dt><dd>${p.today}</dd></div>
-              <div><dt>O que fazemos</dt><dd>${p.approach}</dd></div>
-              <div class="is-result"><dt>Resultado</dt><dd>${p.result}</dd></div>
-            </dl>
-          </article>`,
-          )}
         </div>
       </div>
     </section>`;
@@ -423,7 +394,7 @@ export function renderHome(): RenderedPage {
       ${renderHeader(NAV, { href: "#contato", label: "Fale com a DevUp" })}
       ${stage()}
       <main id="conteudo">
-        ${hero()}${story()}${about()}${services()}${challenges()}${projects()}${process()}${pillars()}${faq()}${impact()}${contact()}
+        ${hero()}${story()}${about()}${services()}${projects()}${process()}${pillars()}${faq()}${impact()}${contact()}
       </main>
       ${renderFooter()}
       ${whatsappFloat()}`,

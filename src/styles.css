@@ -525,19 +525,6 @@ main { position: relative; z-index: 1; overflow-x: clip; }
   .tech-list[aria-hidden="true"] { display: none; }
 }
 
-/* Desafios */
-.challenge-list { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
-.challenge { display: grid; gap: 24px; align-content: start; padding: clamp(28px, 4vw, 48px); background: var(--bg-2); transition: background-color .5s; }
-.challenge:hover { background: var(--surface); }
-.challenge h3 { font-size: clamp(1.3rem, 2vw, 1.65rem); letter-spacing: -0.025em; max-width: 24ch; }
-.challenge dl { display: grid; gap: 16px; }
-.challenge dl div { display: grid; gap: 4px; padding-top: 14px; border-top: 1px solid var(--line); }
-.challenge dt { font: 500 0.72rem/1.4 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-.challenge dd { color: var(--ink-2); }
-.challenge .is-result dt { color: var(--accent); }
-.challenge .is-result dd { color: var(--ink); font-weight: 500; }
-@media (min-width: 820px) { .challenge-list { grid-template-columns: 1fr 1fr; } }
-
 /* Projetos: galeria editorial assimétrica */
 .gallery { display: grid; gap: clamp(64px, 9vw, 120px) 24px; }
 .project { display: grid; gap: 24px; align-content: start; }
