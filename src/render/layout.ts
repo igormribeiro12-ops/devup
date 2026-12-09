@@ -113,6 +113,7 @@ export function renderFooter(full = true): SafeHtml {
       <p>© ${SITE.year} ${SITE.name}. Todos os direitos reservados.</p>
       <p class="footer-links">
         <a href="/politica-de-privacidade">Política de privacidade</a>
+        ${externalLink(SITE.staffPanel, "Painel dos funcionários")}
         <a href="${full ? "#conteudo" : "/"}">${full ? "Voltar ao topo ↑" : "Página inicial"}</a>
       </p>
     </div>`;
