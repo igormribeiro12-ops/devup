@@ -153,6 +153,8 @@ function setupTilt(): void {
     if (!art) continue;
     const rx = gsap.quickTo(art, "rotationX", { duration: 0.6, ease: "power3.out" });
     const ry = gsap.quickTo(art, "rotationY", { duration: 0.6, ease: "power3.out" });
+    const sc = gsap.quickTo(art, "scale", { duration: 0.8, ease: "power3.out" });
+    item.addEventListener("pointerenter", () => sc(1.05));
     item.addEventListener("pointermove", (e) => {
       const r = item.getBoundingClientRect();
       ry(((e.clientX - r.left) / r.width - 0.5) * 30);
@@ -161,6 +163,7 @@ function setupTilt(): void {
     item.addEventListener("pointerleave", () => {
       rx(0);
       ry(0);
+      sc(1);
     });
   }
 }

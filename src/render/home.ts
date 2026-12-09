@@ -18,6 +18,7 @@ import {
 import { html, type SafeHtml } from "../lib/html";
 import { whatsappLink } from "../lib/whatsapp";
 import { TECH_LOGOS } from "./tech-logos";
+import { solutionArt } from "./solution-art";
 import { externalLink, renderFooter, renderHead, renderHeader, type NavLink, type RenderedPage } from "./layout";
 
 const NAV: readonly NavLink[] = [
@@ -118,28 +119,6 @@ function about(): SafeHtml {
     </section>`;
 }
 
-/** Ilustrações em linha de cada solução. Só atributos de apresentação: a CSP proíbe style inline. */
-const SERVICE_ART: Readonly<Record<string, SafeHtml>> = {
-  "servico-sistemas": html`
-    <rect x="14" y="20" width="92" height="72" rx="6"/><path d="M14 36h92"/><circle cx="24" cy="28" r="2"/><circle cx="31" cy="28" r="2"/>
-    <rect x="24" y="46" width="24" height="36" rx="3" class="accent"/><path d="M58 50h38M58 62h30M58 74h22"/>`,
-  "servico-ia": html`
-    <circle cx="60" cy="60" r="44" class="faint"/><circle cx="60" cy="60" r="7" class="accent"/>
-    <circle cx="28" cy="34" r="4"/><circle cx="92" cy="34" r="4"/><circle cx="24" cy="78" r="4"/><circle cx="96" cy="80" r="4"/><circle cx="60" cy="18" r="4"/>
-    <path d="M32 37l22 18M88 37 66 55M28 76l26-12M92 78 66 64M60 22v31"/>`,
-  "servico-automacao": html`
-    <rect x="10" y="48" width="24" height="24" rx="5"/><rect x="48" y="48" width="24" height="24" rx="5" class="accent"/><rect x="86" y="48" width="24" height="24" rx="5"/>
-    <path d="M34 60h14M72 60h14M44 56l4 4-4 4M82 56l4 4-4 4"/><path d="M98 48V30H22v18M26 44l-4 4-4-4" class="faint"/>`,
-  "servico-sites": html`
-    <rect x="12" y="22" width="96" height="76" rx="8"/><path d="M12 38h96"/><circle cx="22" cy="30" r="2"/><circle cx="29" cy="30" r="2"/>
-    <path d="M24 54h44M24 64h30" class="accent"/><rect x="24" y="76" width="22" height="9" rx="4"/><path d="M78 70l14 6-6 2-2 6z"/>`,
-  "servico-ciberseguranca": html`
-    <path d="M60 14 96 28v28c0 24-15 40-36 50-21-10-36-26-36-50V28z"/><path d="M60 26 86 36v20c0 17-10 29-26 37" class="faint"/>
-    <rect x="47" y="56" width="26" height="21" rx="3" class="accent"/><path d="M52 56v-6a8 8 0 0 1 16 0v6"/><path d="M60 64v5"/>`,
-  "servico-sob-medida": html`
-    <path d="M60 18 98 38 60 58 22 38z" class="accent"/><path d="M22 58l38 20 38-20"/><path d="M22 78l38 20 38-20" class="faint"/>`,
-};
-
 /** Zabbix não está no Simple Icons: um selo quadrado com "Z" no lugar. */
 const Z_MARK = html`<rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7.5 7.5h9l-9 9h9" fill="none" stroke="#050608" stroke-width="2" stroke-linecap="square"/>`;
 
@@ -166,16 +145,16 @@ function services(): SafeHtml {
             ${SERVICES.map(
               (s, i) => html`
             <li class="solution" id="${s.id}" data-reveal>
-              <div class="solution-top">
+              <div class="solution-card">
                 <div class="solution-art" aria-hidden="true">
-                  <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">${SERVICE_ART[s.id] ?? null}</svg>
+                  ${solutionArt(s.id)}
+                  <span class="solution-n">${two(i + 1)}</span>
                 </div>
-                <span class="solution-n" aria-hidden="true">${two(i + 1)}</span>
-              </div>
-              <div class="solution-main">
-                <h3>${s.title}</h3>
-                <p>${s.summary}</p>
-                <ul class="chips" aria-label="Inclui">${s.includes.map((item) => html`<li>${item}</li>`)}</ul>
+                <div class="solution-main">
+                  <h3>${s.title}</h3>
+                  <p>${s.summary}</p>
+                  <ul class="chips" aria-label="Inclui">${s.includes.map((item) => html`<li>${item}</li>`)}</ul>
+                </div>
               </div>
             </li>`,
             )}
@@ -183,6 +162,10 @@ function services(): SafeHtml {
           <div class="carousel-controls" data-carousel-controls hidden>
             <p class="carousel-count" aria-hidden="true"><b data-carousel-current>01</b> / ${two(SERVICES.length)}</p>
             <span class="carousel-progress" aria-hidden="true"><span data-carousel-bar></span></span>
+            <button class="carousel-btn carousel-toggle" type="button" data-carousel-toggle aria-label="Pausar a troca automática" hidden>
+              <svg class="icon-pause" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5.5 3.5v9M10.5 3.5v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <svg class="icon-play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 3.2v9.6L12.8 8z" fill="currentColor"/></svg>
+            </button>
             <button class="carousel-btn" type="button" data-carousel-prev aria-label="Solução anterior">
               <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path d="M13 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
