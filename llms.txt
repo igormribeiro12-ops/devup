@@ -1,0 +1,26 @@
+# DevUp
+
+> A DevUp desenvolve soluções digitais sob medida para empresas: sistemas web, inteligência artificial, automação de processos e desenvolvimento web (sites institucionais e landing pages). Atende empresas de diferentes segmentos no Brasil, com contato direto com quem desenvolve.
+
+## Soluções
+
+- Desenvolvimento de Sistemas: soluções personalizadas para otimizar processos, organizar operações e atender necessidades empresariais (sistemas sob medida, painéis administrativos, áreas restritas).
+- Inteligência Artificial: agentes inteligentes, assistentes virtuais e aplicações de IA para melhorar processos e experiências.
+- Automação Empresarial: integrações e fluxos automatizados para reduzir tarefas repetitivas e aumentar a eficiência (fluxos automáticos, integrações com APIs, notificações).
+- Desenvolvimento Web: sites institucionais, landing pages, plataformas e aplicações web modernas.
+- Soluções Digitais: projetos tecnológicos personalizados, manutenção e evolução contínua.
+
+## Como trabalhamos
+
+Conversa, planejamento (funcionalidades, estrutura, tecnologia, prazo e investimento), desenvolvimento com entregas parciais, entrega com testes e ajustes, e evolução com manutenção e melhorias.
+
+## Contato
+
+- WhatsApp: +55 94 99106-7008 (https://wa.me/5594991067008)
+- Instagram: https://www.instagram.com/devupsolutions_/
+- Orçamento: enviado depois de uma conversa, com escopo e valor definidos.
+
+## Páginas
+
+- [Página inicial](https://devupsolutions.com.br/): soluções, projetos, processo, perguntas frequentes e contato.
+- [Política de privacidade](https://devupsolutions.com.br/politica-de-privacidade): como o site trata as informações dos visitantes.

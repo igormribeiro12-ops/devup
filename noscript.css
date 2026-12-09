@@ -1,0 +1,3 @@
+/* Sem JavaScript: a tela de carregamento não tem o que esperar.
+   !important porque esta folha vem antes da principal no <head>. */
+.loader { display: none !important; }
