@@ -159,20 +159,6 @@ function services(): SafeHtml {
             </li>`,
             )}
           </ol>
-          <div class="carousel-controls" data-carousel-controls hidden>
-            <p class="carousel-count" aria-hidden="true"><b data-carousel-current>01</b> / ${two(SERVICES.length)}</p>
-            <span class="carousel-progress" aria-hidden="true"><span data-carousel-bar></span></span>
-            <button class="carousel-btn carousel-toggle" type="button" data-carousel-toggle aria-label="Pausar a troca automática" hidden>
-              <svg class="icon-pause" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5.5 3.5v9M10.5 3.5v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-              <svg class="icon-play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 3.2v9.6L12.8 8z" fill="currentColor"/></svg>
-            </button>
-            <button class="carousel-btn" type="button" data-carousel-prev aria-label="Solução anterior">
-              <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path d="M13 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-            <button class="carousel-btn" type="button" data-carousel-next aria-label="Próxima solução">
-              <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </div>
         </div>
         <div class="tech" data-reveal>
           <p class="tech-label" id="tecnologias">Tecnologias e marcas com que trabalhamos</p>

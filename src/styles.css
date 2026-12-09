@@ -395,7 +395,7 @@ main { position: relative; z-index: 1; overflow-x: clip; }
 .about-story p { color: var(--ink-2); font-size: clamp(1.05rem, 1.3vw, 1.18rem); line-height: 1.65; }
 .about-cta { margin-top: 12px; }
 
-/* Soluções: carrossel de cartões (rolagem nativa com encaixe; botões, autoplay e cartão ativo vêm do JS) */
+/* Soluções: carrossel automático (sem JS ou com movimento reduzido, fica a rolagem lateral nativa) */
 .carousel { display: grid; gap: clamp(20px, 3vw, 32px); }
 .carousel-track {
   position: relative;
@@ -408,8 +408,9 @@ main { position: relative; z-index: 1; overflow-x: clip; }
 }
 .carousel-track::-webkit-scrollbar { display: none; }
 .carousel-track:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; border-radius: var(--radius-lg); }
-.carousel-track.is-dragging { scroll-snap-type: none; cursor: grabbing; user-select: none; }
-@media (hover: hover) and (pointer: fine) { .carousel-track { cursor: grab; } }
+.carousel-track.is-auto { overflow-x: hidden; scroll-snap-type: none; }
+/* No carrossel automático todas as ilustrações ficam vivas; o brilho da borda segue o cartão ativo. */
+.carousel-track.is-auto .solution-card { --play: running; }
 
 .solution { flex: 0 0 clamp(286px, 84vw, 412px); display: flex; scroll-snap-align: start; scroll-margin-top: calc(var(--header-h) + 24px); }
 .solution-card {
@@ -468,7 +469,7 @@ main { position: relative; z-index: 1; overflow-x: clip; }
   font: 400 0.78rem/1.2 var(--mono); color: var(--ink-2);
 }
 
-/* Animações das ilustrações: só rodam no cartão ativo ou sob o mouse (--play). */
+/* Animações das ilustrações: rodam no cartão ativo, sob o mouse ou no carrossel automático (--play). */
 .solution-art .fx-bar, .solution-art .fx-blink, .solution-art .fx-pulse, .solution-art .fx-spin, .solution-art .fx-spin-rev,
 .solution-art .fx-flow, .solution-art .fx-float, .solution-art .fx-float-b, .solution-art .fx-float-c, .solution-art .fx-sweep, .solution-art .fx-scan {
   transform-box: fill-box; transform-origin: center;
@@ -495,29 +496,6 @@ main { position: relative; z-index: 1; overflow-x: clip; }
 @keyframes fx-flow { to { stroke-dashoffset: -32; } }
 @keyframes fx-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @keyframes fx-scan { from { transform: translateY(0); } to { transform: translateY(78px); } }
-
-.carousel-controls { display: flex; align-items: center; gap: clamp(12px, 2vw, 20px); }
-.carousel-controls[hidden] { display: none; }
-.carousel-count { font: 500 0.85rem/1 var(--mono); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.carousel-count b { color: var(--ink); font-weight: 500; }
-.carousel-progress { position: relative; flex: 1; height: 2px; overflow: hidden; border-radius: 2px; background: var(--line-strong); }
-.carousel-progress span {
-  position: absolute; inset: 0; transform-origin: left; transform: scaleX(0);
-  background: linear-gradient(90deg, #1e7bff, #16c6ff);
-  box-shadow: 0 0 12px rgba(22, 198, 255, 0.6);
-}
-.carousel-btn {
-  display: grid; place-items: center; width: 48px; height: 48px; flex: none;
-  border: 1px solid var(--line-strong); border-radius: 50%;
-  background: rgba(255, 255, 255, 0.02); color: var(--ink); cursor: pointer;
-  transition: border-color .3s, background-color .3s, transform .3s var(--ease-out);
-}
-.carousel-btn:hover { border-color: var(--accent); background: rgba(61, 139, 255, 0.12); transform: translateY(-2px); }
-.carousel-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.carousel-btn[hidden] { display: none; }
-.carousel-toggle .icon-play { display: none; }
-.carousel-toggle[aria-pressed="true"] .icon-play { display: block; }
-.carousel-toggle[aria-pressed="true"] .icon-pause { display: none; }
 
 /* Tecnologias: faixa que rola sozinha (pausa com o mouse em cima) */
 .tech { display: grid; gap: 22px; margin-top: clamp(64px, 9vw, 120px); padding-top: clamp(32px, 4vw, 48px); border-top: 1px solid var(--line); }
