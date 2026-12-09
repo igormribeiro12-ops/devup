@@ -12,10 +12,12 @@ import {
   SERVICES,
   STEPS,
   STORY,
+  TECHNOLOGIES,
   type Project,
 } from "../content";
 import { html, type SafeHtml } from "../lib/html";
 import { whatsappLink } from "../lib/whatsapp";
+import { TECH_LOGOS } from "./tech-logos";
 import { externalLink, renderFooter, renderHead, renderHeader, type NavLink, type RenderedPage } from "./layout";
 
 const NAV: readonly NavLink[] = [
@@ -145,6 +147,15 @@ const SERVICE_ART: Readonly<Record<string, SafeHtml>> = {
     <path d="M60 18 98 38 60 58 22 38z" class="accent"/><path d="M22 58l38 20 38-20"/><path d="M22 78l38 20 38-20" class="faint"/>`,
 };
 
+/** Zabbix não está no Simple Icons: um selo quadrado com "Z" no lugar. */
+const Z_MARK = html`<rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7.5 7.5h9l-9 9h9" fill="none" stroke="#050608" stroke-width="2" stroke-linecap="square"/>`;
+
+function techItem(name: string): SafeHtml {
+  const d = TECH_LOGOS[name];
+  const mark = d ? html`<path d="${d}"/>` : name === "Zabbix" ? Z_MARK : null;
+  return html`<li>${mark ? html`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">${mark}</svg>` : null}<span>${name}</span></li>`;
+}
+
 function services(): SafeHtml {
   return html`
     <section class="section solutions" id="solucoes" data-section="solucoes" aria-labelledby="solucoes-titulo">
@@ -157,22 +168,43 @@ function services(): SafeHtml {
           title: "Tecnologia para cada desafio.",
           text: "Cada empresa tem processos e objetivos diferentes. Começamos entendendo o negócio e só depois escolhemos a tecnologia, nunca o contrário.",
         })}
-        <ol class="solution-list">
-          ${SERVICES.map(
-            (s, i) => html`
-          <li class="solution" id="${s.id}" data-reveal>
-            <span class="solution-n" aria-hidden="true">${two(i + 1)}</span>
-            <div class="solution-main">
-              <h3>${s.title}</h3>
-              <p>${s.summary}</p>
-              <ul class="chips" aria-label="Inclui">${s.includes.map((item) => html`<li>${item}</li>`)}</ul>
-            </div>
-            <div class="solution-art" aria-hidden="true">
-              <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">${SERVICE_ART[s.id] ?? null}</svg>
-            </div>
-          </li>`,
-          )}
-        </ol>
+        <div class="carousel" data-carousel>
+          <ol class="solution-list carousel-track" tabindex="0" aria-label="Soluções da DevUp" data-carousel-track data-lenis-prevent-horizontal>
+            ${SERVICES.map(
+              (s, i) => html`
+            <li class="solution" id="${s.id}" data-reveal>
+              <div class="solution-top">
+                <div class="solution-art" aria-hidden="true">
+                  <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">${SERVICE_ART[s.id] ?? null}</svg>
+                </div>
+                <span class="solution-n" aria-hidden="true">${two(i + 1)}</span>
+              </div>
+              <div class="solution-main">
+                <h3>${s.title}</h3>
+                <p>${s.summary}</p>
+                <ul class="chips" aria-label="Inclui">${s.includes.map((item) => html`<li>${item}</li>`)}</ul>
+              </div>
+            </li>`,
+            )}
+          </ol>
+          <div class="carousel-controls" data-carousel-controls hidden>
+            <p class="carousel-count" aria-hidden="true"><b data-carousel-current>01</b> / ${two(SERVICES.length)}</p>
+            <span class="carousel-progress" aria-hidden="true"><span data-carousel-bar></span></span>
+            <button class="carousel-btn" type="button" data-carousel-prev aria-label="Solução anterior">
+              <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path d="M13 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="carousel-btn" type="button" data-carousel-next aria-label="Próxima solução">
+              <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="tech" data-reveal>
+          <p class="tech-label" id="tecnologias">Tecnologias e marcas com que trabalhamos</p>
+          <div class="tech-marquee">
+            <ul class="tech-list" aria-labelledby="tecnologias">${TECHNOLOGIES.map(techItem)}</ul>
+            <ul class="tech-list" aria-hidden="true">${TECHNOLOGIES.map(techItem)}</ul>
+          </div>
+        </div>
       </div>
     </section>`;
 }

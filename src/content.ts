@@ -115,6 +115,21 @@ export const SERVICES: readonly Service[] = [
   },
 ];
 
+/** Tecnologias e marcas com que trabalhamos (faixa abaixo das soluções). */
+export const TECHNOLOGIES: readonly string[] = [
+  "Zabbix",
+  "Dell",
+  "Lenovo",
+  "Apple",
+  "Laravel",
+  "PHP",
+  "MySQL",
+  "TypeScript",
+  "Node.js",
+  "React",
+  "Vercel",
+];
+
 export const PILLARS: readonly Step[] = [
   { title: "Estratégia", text: "Entendemos os desafios antes de desenvolver as soluções." },
   { title: "Inovação", text: "Aplicamos tecnologias modernas para criar experiências inteligentes." },
