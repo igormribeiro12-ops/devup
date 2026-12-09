@@ -27,7 +27,6 @@ export interface Project {
   kind: "proprio" | "conceito";
   summary: string;
   image: { src: string; alt: string };
-  technologies: readonly string[];
   features?: readonly string[];
   featured?: boolean;
   /** Link público do projeto, quando existir. Sem link, o card mostra só o contato. */
@@ -207,11 +206,10 @@ export const PROJECTS: readonly Project[] = [
     image: { src: "/img/projetos/site-devup.webp", alt: "Tela do site da DevUp com título, botões e painel ilustrativo" },
     features: [
       "Formulário que monta a mensagem no WhatsApp",
-      "SEO técnico e dados estruturados",
-      "Cabeçalhos de segurança, CSP estrita e Trusted Types",
+      "Otimizado para aparecer no Google",
+      "Proteção reforçada contra ataques",
       "Layout responsivo e acessível",
     ],
-    technologies: ["TypeScript", "Vite", "CSS"],
   },
   {
     name: "Sistema de gestão DevUp",
@@ -229,7 +227,6 @@ export const PROJECTS: readonly Project[] = [
       "Contratos em PDF com os dados do cliente",
       "Perfis de acesso e histórico de atividades",
     ],
-    technologies: ["PHP", "Laravel", "MySQL", "Bootstrap"],
   },
   {
     name: "Landing page de captação",
@@ -237,7 +234,6 @@ export const PROJECTS: readonly Project[] = [
     kind: "conceito",
     summary: "Página única para apresentar uma oferta e transformar visitantes em contatos qualificados.",
     image: { src: "/img/projetos/landing-page.webp", alt: "Conceito de landing page com título em destaque, botão de ação e formulário" },
-    technologies: ["Next.js", "React", "Tailwind CSS"],
   },
   {
     name: "Painel de gestão operacional",
@@ -245,7 +241,6 @@ export const PROJECTS: readonly Project[] = [
     kind: "conceito",
     summary: "Sistema para centralizar pedidos, clientes e status de atendimento em um único painel.",
     image: { src: "/img/projetos/painel-gestao.webp", alt: "Conceito de painel administrativo com menu lateral, indicadores, gráfico e lista" },
-    technologies: ["Next.js", "TypeScript", "Node.js", "PostgreSQL"],
   },
   {
     name: "Fluxo de atendimento automatizado",
@@ -253,7 +248,6 @@ export const PROJECTS: readonly Project[] = [
     kind: "conceito",
     summary: "Recebe solicitações, organiza os dados e avisa a equipe responsável automaticamente.",
     image: { src: "/img/projetos/fluxo-automacao.webp", alt: "Conceito de fluxo de automação com blocos conectados: formulário, regras, registro e notificação" },
-    technologies: ["Node.js", "APIs REST", "Webhooks"],
   },
   {
     name: "Agenda online de serviços",
@@ -261,7 +255,6 @@ export const PROJECTS: readonly Project[] = [
     kind: "conceito",
     summary: "Agendamento para empresas de serviços, com horários disponíveis e confirmação automática.",
     image: { src: "/img/projetos/agenda-online.webp", alt: "Conceito de aplicação de agendamento com calendário, horários e botão de confirmação" },
-    technologies: ["React", "TypeScript", "Node.js"],
   },
 ];
 

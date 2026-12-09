@@ -257,7 +257,6 @@ function projectItem(p: Project, i: number): SafeHtml {
         <h3>${p.name}</h3>
         <p>${p.summary}</p>
         ${p.features ? html`<ul class="features">${p.features.map((f) => html`<li>${f}</li>`)}</ul>` : null}
-        <p class="tech">${p.technologies.join(" · ")}</p>
         ${links.length > 0 ? html`<p class="project-links">${links}</p>` : null}
       </div>
     </article>`;
