@@ -21,6 +21,9 @@ const DOT_CYAN = "rgba(0, 174, 255, 0.65)";
 const SPEED_MIN = 8; // px/s
 const SPEED_MAX = 22; // px/s
 const MAX_DPR = 2;
+/** Em celulares e aparelhos modestos, 30 quadros por segundo bastam e poupam bateria. */
+const LITE = matchMedia("(pointer: coarse)").matches || (navigator.hardwareConcurrency || 8) <= 4;
+const FRAME_MS = LITE ? 1000 / 30 : 0;
 
 interface Particle {
   x: number;
@@ -182,6 +185,7 @@ export function setupPlexus(canvas: HTMLCanvasElement): Plexus | null {
 
   function loop(time: number): void {
     frame = requestAnimationFrame(loop);
+    if (last && time - last < FRAME_MS - 1) return;
     // Limita o passo: ao voltar de outra aba, nada dá um salto.
     const dt = last ? Math.min((time - last) / 1000, 0.05) : 1 / 60;
     last = time;

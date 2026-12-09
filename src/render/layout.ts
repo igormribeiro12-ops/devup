@@ -28,6 +28,7 @@ export function renderHead(meta: PageMeta): SafeHtml {
     <meta name="robots" content="${meta.noindex ? "noindex" : "index, follow"}">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <link rel="icon" href="/img/logo-d.svg" type="image/svg+xml">
+    <link rel="alternate" type="text/markdown" href="/llms.txt" title="Resumo do site em Markdown">
     <noscript><link rel="stylesheet" href="/noscript.css"></noscript>
     ${meta.noindex
       ? null

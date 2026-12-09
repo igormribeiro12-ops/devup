@@ -398,7 +398,7 @@ const JSON_LD = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "ProfessionalService",
+      "@type": ["Organization", "ProfessionalService"],
       "@id": `${SITE.origin}/#empresa`,
       name: SITE.name,
       url: `${SITE.origin}/`,
@@ -409,6 +409,14 @@ const JSON_LD = {
       telephone: SITE.phoneSchema,
       areaServed: { "@type": "Country", name: "Brasil" },
       knowsAbout: SERVICES.map((s) => s.title),
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer service",
+        telephone: SITE.phoneSchema,
+        url: whatsappLink(),
+        availableLanguage: "pt-BR",
+        areaServed: "BR",
+      },
       sameAs: [SITE.instagram],
     },
     {

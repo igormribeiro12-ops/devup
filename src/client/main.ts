@@ -10,9 +10,18 @@ if (document.getElementById("inicio")) {
   if (carousels.length > 0) {
     import("./carousel").then((m) => carousels.forEach(m.setupCarousel)).catch((err: unknown) => console.error(err));
   }
+  // As partículas são enfeite: só começam depois que a página terminou de carregar.
   const plexus = document.querySelector(".hero-plexus");
   if (plexus instanceof HTMLCanvasElement) {
-    import("./plexus").then((m) => m.setupPlexus(plexus)).catch((err: unknown) => console.error(err));
+    const start = (): void => {
+      const run = (): void => {
+        import("./plexus").then((m) => m.setupPlexus(plexus)).catch((err: unknown) => console.error(err));
+      };
+      if ("requestIdleCallback" in window) window.requestIdleCallback(run, { timeout: 2000 });
+      else setTimeout(run, 200);
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
   }
   import("./motion")
     .then((m) => m.setupMotion(nav))
