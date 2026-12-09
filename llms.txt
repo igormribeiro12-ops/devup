@@ -37,3 +37,4 @@ Conversa, planejamento (funcionalidades, estrutura, tecnologia, prazo e investim
 - [Sobre a DevUp](https://devupsolutions.com.br/#sobre): nossa história e como trabalhamos.
 - [Contato](https://devupsolutions.com.br/#contato): WhatsApp e Instagram.
 - [Política de privacidade](https://devupsolutions.com.br/politica-de-privacidade): como o site trata as informações dos visitantes.
+- [Termos de uso](https://devupsolutions.com.br/termos-de-uso): regras de uso do site.
