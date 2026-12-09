@@ -69,6 +69,7 @@ function stage(): SafeHtml {
 function hero(): SafeHtml {
   return html`
     <section class="hero" id="inicio" data-section="inicio" aria-labelledby="hero-titulo">
+      <canvas class="hero-plexus" aria-hidden="true"></canvas>
       <div class="hero-mark" aria-hidden="true"><img src="/img/logo-d.svg" alt="" width="240" height="240"></div>
       <div class="wrap hero-inner">
         <p class="eyebrow" data-intro>Desenvolvimento · Inteligência artificial · Automação</p>
