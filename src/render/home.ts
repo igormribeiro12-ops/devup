@@ -103,23 +103,16 @@ function story(): SafeHtml {
     </section>`;
 }
 
-/** Sobre: nossa história de um lado e a marca da DevUp do outro. */
+/** Sobre: nossa história. */
 function about(): SafeHtml {
   return html`
     <section class="section about" id="sobre" data-section="sobre" aria-labelledby="sobre-titulo">
       <div class="wrap">
         ${sectionHead({ index: "01", label: "Sobre a DevUp", id: "sobre-titulo", title: ABOUT.title })}
-        <div class="about-grid">
-          <div class="about-story">
-            <h3 class="about-kicker" data-reveal>Nossa história</h3>
-            ${ABOUT.story.map((t) => html`<p data-reveal>${t}</p>`)}
-            <a class="btn btn-primary btn-lg about-cta" href="#contato" data-reveal>${HERO.secondary} ${ARROW}</a>
-          </div>
-          <div class="about-brand" aria-hidden="true" data-reveal>
-            <img src="/img/logo-d.svg" alt="" width="240" height="240" loading="lazy" decoding="async">
-            <p class="about-brand-name">Dev<span>Up</span></p>
-            <p class="about-brand-slogan">${SITE.slogan}</p>
-          </div>
+        <div class="about-story">
+          <h3 class="about-kicker" data-reveal>Nossa história</h3>
+          ${ABOUT.story.map((t) => html`<p data-reveal>${t}</p>`)}
+          <a class="btn btn-primary btn-lg about-cta" href="#contato" data-reveal>${HERO.secondary} ${ARROW}</a>
         </div>
       </div>
     </section>`;
