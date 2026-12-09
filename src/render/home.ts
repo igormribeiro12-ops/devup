@@ -101,27 +101,16 @@ function story(): SafeHtml {
     </section>`;
 }
 
-/** Sobre: nossa história e o que nos diferencia. */
+/** Sobre: nossa história, em texto centralizado. */
 function about(): SafeHtml {
   return html`
     <section class="section about" id="sobre" data-section="sobre" aria-labelledby="sobre-titulo">
       <div class="wrap">
         ${sectionHead({ index: "01", label: "Sobre a DevUp", id: "sobre-titulo", title: ABOUT.title })}
-        <div class="about-grid">
-          <div class="about-story">
-            <h3 class="about-kicker" data-reveal>Nossa história</h3>
-            ${ABOUT.story.map((t) => html`<p data-reveal>${t}</p>`)}
-            <a class="btn btn-primary btn-lg about-cta" href="#contato" data-reveal>${HERO.secondary} ${ARROW}</a>
-          </div>
-          <dl class="about-facts">
-            ${ABOUT.facts.map(
-              (f, i) => html`
-            <div class="about-fact" data-reveal>
-              <dt><span>${two(i + 1)}</span>${f.label}</dt>
-              <dd>${f.text}</dd>
-            </div>`,
-            )}
-          </dl>
+        <div class="about-story">
+          <h3 class="about-kicker" data-reveal>Nossa história</h3>
+          ${ABOUT.story.map((t) => html`<p data-reveal>${t}</p>`)}
+          <a class="btn btn-primary btn-lg about-cta" href="#contato" data-reveal>${HERO.secondary} ${ARROW}</a>
         </div>
       </div>
     </section>`;
@@ -251,7 +240,7 @@ function projects(): SafeHtml {
           label: "Projetos",
           id: "projetos-titulo",
           title: "Tecnologia aplicada na prática.",
-          text: "Um projeto próprio e alguns conceitos que mostram, na prática, o tipo de solução que construímos.",
+          text: "Projetos próprios e alguns conceitos que mostram, na prática, o tipo de solução que construímos.",
         })}
         <div class="gallery">${PROJECTS.map(projectItem)}</div>
         <p class="note" data-reveal>

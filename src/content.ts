@@ -63,12 +63,6 @@ export const ABOUT = {
     "Trabalhamos perto de cada cliente: você fala direto com quem desenvolve, acompanha cada etapa e continua " +
       "contando com a gente depois que o projeto vai ao ar.",
   ],
-  /** Fatos que já estavam no site: sem números inventados. */
-  facts: [
-    { label: "Contato direto", text: "Você fala com quem desenvolve, do primeiro contato à entrega." },
-    { label: "Sob medida", text: "Cada projeto parte das necessidades da empresa, sem modelos prontos." },
-    { label: "Evolução contínua", text: "Manutenção e melhorias depois da entrega, conforme o negócio cresce." },
-  ],
 } as const;
 
 export const SERVICES: readonly Service[] = [
@@ -184,6 +178,24 @@ export const PROJECTS: readonly Project[] = [
       "Layout responsivo e acessível",
     ],
     technologies: ["TypeScript", "Vite", "CSS"],
+  },
+  {
+    name: "Sistema de gestão DevUp",
+    category: "Sistema web",
+    kind: "proprio",
+    summary:
+      "O sistema interno que a equipe da DevUp usa no dia a dia: clientes, contratos, financeiro e cobranças em um só lugar, com acesso por perfil.",
+    image: {
+      src: "/img/projetos/sistema-gestao.webp",
+      alt: "Ilustração do painel do sistema de gestão da DevUp com menu de módulos, indicadores, gráfico de faturamento e mensalidades",
+    },
+    features: [
+      "Clientes com dados sensíveis criptografados",
+      "Financeiro, mensalidades e cobranças",
+      "Contratos em PDF com os dados do cliente",
+      "Perfis de acesso e histórico de atividades",
+    ],
+    technologies: ["PHP", "Laravel", "MySQL", "Bootstrap"],
   },
   {
     name: "Landing page de captação",
