@@ -9,7 +9,7 @@ export const SITE = {
   phoneSchema: "+55-94-99106-7008",
   instagram: "https://www.instagram.com/devupsolutions_/",
   /** Painel interno dos funcionários (sistema da DevUp). */
-  staffPanel: "https://sistemdevup.vercel.app/login",
+  staffPanel: "https://sistema.devupsolutions.com.br/login",
   defaultQuote: "Olá, gostaria de um orçamento",
   year: 2026,
 } as const;
