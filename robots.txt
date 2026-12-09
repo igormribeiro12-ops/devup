@@ -1,4 +1,7 @@
 User-agent: *
+# Sinais de uso do conteúdo (https://contentsignals.org):
+# buscadores e respostas de IA podem usar o conteúdo; treinar modelos de IA, não.
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
 Sitemap: https://devupsolutions.com.br/sitemap.xml

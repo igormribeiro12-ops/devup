@@ -11,6 +11,16 @@
 - Consultoria em Cibersegurança: avaliação de riscos e orientação para proteger sistemas, sites e dados da empresa contra ataques e vazamentos (diagnóstico de segurança, proteção de dados e acessos, boas práticas e LGPD).
 - Soluções Digitais: projetos tecnológicos personalizados, manutenção e evolução contínua.
 
+## Sobre
+
+A DevUp nasceu para colocar tecnologia de qualidade ao alcance de empresas de todos os tamanhos, com sistemas, automações e sites sob medida. A gestão interna da própria DevUp (clientes, contratos e financeiro) roda em um sistema desenvolvido pela equipe. O cliente fala direto com quem desenvolve e conta com manutenção e evolução depois da entrega.
+
+## Projetos
+
+- Site DevUp: site institucional com foco em clareza, desempenho e contato rápido pelo WhatsApp.
+- Sistema de gestão DevUp: sistema interno com clientes, contratos, financeiro, mensalidades, cobranças e acesso por perfil.
+- Conceitos de demonstração: landing page de captação, painel de gestão operacional, fluxo de atendimento automatizado e agenda online de serviços.
+
 ## Como trabalhamos
 
 Conversa, planejamento (funcionalidades, estrutura, tecnologia, prazo e investimento), desenvolvimento com entregas parciais, entrega com testes e ajustes, e evolução com manutenção e melhorias.
@@ -24,4 +34,6 @@ Conversa, planejamento (funcionalidades, estrutura, tecnologia, prazo e investim
 ## Páginas
 
 - [Página inicial](https://devupsolutions.com.br/): soluções, projetos, processo, perguntas frequentes e contato.
+- [Sobre a DevUp](https://devupsolutions.com.br/#sobre): nossa história e como trabalhamos.
+- [Contato](https://devupsolutions.com.br/#contato): WhatsApp e Instagram.
 - [Política de privacidade](https://devupsolutions.com.br/politica-de-privacidade): como o site trata as informações dos visitantes.
