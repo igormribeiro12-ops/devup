@@ -111,7 +111,7 @@ export function renderHeader(nav: readonly NavLink[], cta: NavLink): SafeHtml {
 export function renderFooter(full = true): SafeHtml {
   const bottom = html`
     <div class="wrap footer-bottom">
-      <p>© ${SITE.year} ${SITE.name}. Todos os direitos reservados.</p>
+      <p>© ${SITE.year} ${SITE.name}. Todos os direitos reservados. <span class="cnpj">CNPJ ${SITE.cnpj}</span></p>
       <p class="footer-links">
         <a href="/politica-de-privacidade">Política de privacidade</a>
         <a href="/termos-de-uso">Termos de uso</a>

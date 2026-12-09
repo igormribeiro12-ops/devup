@@ -713,6 +713,7 @@ main { position: relative; z-index: 1; overflow-x: clip; }
   padding-top: 22px; padding-bottom: 28px; border-top: 1px solid var(--line); font-size: 0.85rem;
 }
 .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+.cnpj { white-space: nowrap; }
 .site-footer--compact { padding-top: 0; }
 
 @media (min-width: 820px) {

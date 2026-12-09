@@ -19,7 +19,8 @@ export function renderTerms(): RenderedPage {
           <h1>Termos de uso</h1>
           <p class="updated">Atualizados em ${UPDATED}</p>
           <p>
-            Estes termos valem para quem acessa o site ${SITE.origin.replace("https://", "")}. Ao navegar por ele, você
+            Estes termos valem para quem acessa o site ${SITE.origin.replace("https://", "")}, mantido pela DevUp
+            (CNPJ ${SITE.cnpj}). Ao navegar por ele, você
             concorda com as regras abaixo. Se não concordar, não utilize o site.
           </p>
 

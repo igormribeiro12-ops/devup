@@ -27,6 +27,7 @@ Conversa, planejamento (funcionalidades, estrutura, tecnologia, prazo e investim
 
 ## Contato
 
+- Empresa: DevUp, CNPJ 69.571.320/0001-06
 - WhatsApp: +55 94 99106-7008 (https://wa.me/5594991067008)
 - Instagram: https://www.instagram.com/devupsolutions_/
 - Orçamento: enviado depois de uma conversa, com escopo e valor definidos.

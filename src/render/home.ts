@@ -407,6 +407,7 @@ const JSON_LD = {
       slogan: SITE.slogan,
       description: SITE.description,
       telephone: SITE.phoneSchema,
+      taxID: SITE.cnpj,
       areaServed: { "@type": "Country", name: "Brasil" },
       knowsAbout: SERVICES.map((s) => s.title),
       contactPoint: {

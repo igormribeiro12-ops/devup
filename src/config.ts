@@ -1,6 +1,7 @@
 /** Dados fixos do site. Mude aqui e todas as páginas acompanham. */
 export const SITE = {
   name: "DevUp",
+  cnpj: "69.571.320/0001-06",
   origin: "https://devupsolutions.com.br",
   slogan: "Do zero ao digital.",
   description: "Sistemas web sob medida, inteligência artificial, automação de processos, cibersegurança e criação de sites para empresas.",
