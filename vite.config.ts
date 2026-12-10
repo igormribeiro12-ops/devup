@@ -65,6 +65,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         index: resolve(root, "index.html"),
+        sobre: resolve(root, "sobre.html"),
+        contato: resolve(root, "contato.html"),
         privacidade: resolve(root, "politica-de-privacidade.html"),
         termos: resolve(root, "termos-de-uso.html"),
         paraEmpresas: resolve(root, "para-empresas.html"),

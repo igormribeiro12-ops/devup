@@ -1,3 +1,4 @@
+import { renderAbout, renderContact } from "./company";
 import { renderHome } from "./home";
 import type { RenderedPage } from "./layout";
 import { renderNotFound } from "./not-found";
@@ -8,6 +9,8 @@ import { renderTerms } from "./terms";
 /** Cada arquivo .html da raiz é gerado pela função correspondente aqui. */
 export const PAGES = {
   "index.html": renderHome,
+  "sobre.html": renderAbout,
+  "contato.html": renderContact,
   "politica-de-privacidade.html": renderPrivacy,
   "termos-de-uso.html": renderTerms,
   "para-empresas.html": renderProfileEmpresas,

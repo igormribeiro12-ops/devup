@@ -1,6 +1,15 @@
 import { setupNav } from "./nav";
+import { registerWebMcp, type ModelContextLike } from "./webmcp";
 
 document.documentElement.classList.add("js");
+
+// Ferramentas para agentes de IA no navegador (WebMCP), registradas já no carregamento.
+// Um erro aqui nunca pode quebrar o site.
+try {
+  registerWebMcp((navigator as Navigator & { modelContext?: ModelContextLike }).modelContext);
+} catch (err: unknown) {
+  console.error(err);
+}
 
 const nav = setupNav();
 

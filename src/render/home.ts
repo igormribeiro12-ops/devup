@@ -20,6 +20,7 @@ import {
 import { html, type SafeHtml } from "../lib/html";
 import { whatsappLink } from "../lib/whatsapp";
 import { TECH_LOGOS } from "./tech-logos";
+import { ORGANIZATION, ORG_ID } from "./schema";
 import { solutionArt } from "./solution-art";
 import { externalLink, renderFooter, renderHead, renderHeader, type NavLink, type RenderedPage } from "./layout";
 
@@ -385,29 +386,7 @@ function contact(): SafeHtml {
 const JSON_LD = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": ["Organization", "ProfessionalService"],
-      "@id": `${SITE.origin}/#empresa`,
-      name: SITE.name,
-      url: `${SITE.origin}/`,
-      logo: `${SITE.origin}/img/logo-d.svg`,
-      image: `${SITE.origin}/img/projetos/site-devup.webp`,
-      slogan: SITE.slogan,
-      description: SITE.description,
-      telephone: SITE.phoneSchema,
-      taxID: SITE.cnpj,
-      areaServed: { "@type": "Country", name: "Brasil" },
-      knowsAbout: SERVICES.map((s) => s.title),
-      contactPoint: {
-        "@type": "ContactPoint",
-        contactType: "customer service",
-        telephone: SITE.phoneSchema,
-        url: whatsappLink(),
-        availableLanguage: "pt-BR",
-        areaServed: "BR",
-      },
-      sameAs: [SITE.instagram],
-    },
+    ORGANIZATION,
     {
       "@type": "FAQPage",
       "@id": `${SITE.origin}/#duvidas`,
@@ -423,7 +402,7 @@ const JSON_LD = {
       url: `${SITE.origin}/`,
       name: SITE.name,
       inLanguage: "pt-BR",
-      publisher: { "@id": `${SITE.origin}/#empresa` },
+      publisher: { "@id": ORG_ID },
     },
   ],
 };
