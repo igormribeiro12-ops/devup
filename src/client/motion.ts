@@ -12,6 +12,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import type { NavApi } from "./nav";
 import { createPose, type Pose, type SceneInput } from "./scene/pose";
+import { LAYOUT_EVENT } from "./audience";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -325,6 +326,8 @@ async function setupScroll(input: SceneInput, lite: boolean): Promise<void> {
     () => {
       ScrollTrigger.refresh();
       revealPassed();
+      // O filtro de "Para quem" muda a altura da página: as posições das animações precisam ser recalculadas.
+      window.addEventListener(LAYOUT_EVENT, () => ScrollTrigger.refresh());
     },
   ];
   for (const step of steps) {

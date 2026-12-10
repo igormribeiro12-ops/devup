@@ -1,6 +1,8 @@
 import { SITE } from "../config";
 import {
   ABOUT,
+  AUDIENCE_SOLUTIONS,
+  AUDIENCES,
   CONTACT,
   FAQ,
   HERO,
@@ -12,6 +14,7 @@ import {
   STEPS,
   STORY,
   TECHNOLOGIES,
+  type AudienceSolution,
   type Project,
 } from "../content";
 import { html, type SafeHtml } from "../lib/html";
@@ -177,6 +180,78 @@ function services(): SafeHtml {
     </section>`;
 }
 
+/** Desenhos em linha dos painéis da seção "Para quem" (viewBox 64x64, cor do texto). */
+const AUDIENCE_ICONS: Readonly<Record<AudienceSolution["icon"], SafeHtml>> = {
+  infra: html`<rect x="14" y="10" width="36" height="12" rx="2"/><rect x="14" y="26" width="36" height="12" rx="2"/><rect x="14" y="42" width="36" height="12" rx="2"/><path d="M20 16h10M20 32h10M20 48h10"/><circle cx="43" cy="16" r="1.6" fill="currentColor" stroke="none"/><circle cx="43" cy="32" r="1.6" fill="currentColor" stroke="none"/><circle cx="43" cy="48" r="1.6" fill="currentColor" stroke="none"/>`,
+  seguranca: html`<path d="M32 8 50 15v14c0 12-8 21-18 26-10-5-18-14-18-26V15Z"/><path d="m24 32 6 6 11-12"/>`,
+  governanca: html`<rect x="16" y="12" width="32" height="44" rx="3"/><path d="M26 12V9a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"/><path d="m22 27 3 3 5-6M34 27h9M22 40l3 3 5-6M34 40h9"/>`,
+  contratacao: html`<path d="M18 8h20l10 10v38H18Z"/><path d="M38 8v10h10"/><path d="M24 28h18M24 35h18M24 42h11"/>`,
+  fiscalizacao: html`<path d="M10 54h44"/><path d="M16 54V38h7v16M28.5 54V30h7v24M41 54V22h7v32"/><path d="m14 26 10-8 9 6 17-12"/><path d="M44 12h6v6"/>`,
+  sistemas: html`<rect x="8" y="10" width="48" height="34" rx="3"/><path d="M8 18h48M24 54h16M32 44v10M16 27h14M16 34h20"/><circle cx="13" cy="14" r="1.2" fill="currentColor" stroke="none"/><circle cx="17.5" cy="14" r="1.2" fill="currentColor" stroke="none"/><rect x="40" y="25" width="10" height="12" rx="1.5"/>`,
+};
+
+function audienceLabel(key: AudienceSolution["audience"]): string {
+  return AUDIENCES.find((a) => a.key === key)?.label ?? key;
+}
+
+function audienceItem(s: AudienceSolution, i: number): SafeHtml {
+  return html`
+    <li class="fit" data-para="${s.audience}">
+      <article class="fit-card">
+        <div class="fit-art" aria-hidden="true">
+          <span class="fit-icon"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">${AUDIENCE_ICONS[s.icon]}</svg></span>
+        </div>
+        <div class="fit-body">
+          <div class="meta">
+            <span class="tag">${audienceLabel(s.audience)}</span>
+            <span class="num" aria-hidden="true">${two(i + 1)}</span>
+          </div>
+          <h3>${s.title}</h3>
+          <p>${s.summary}</p>
+          <ul class="features" aria-label="Entregas">${s.deliverables.map((d) => html`<li>${d}</li>`)}</ul>
+          <p class="project-links">
+            ${externalLink(
+              whatsappLink(`Olá! Gostaria de solicitar um diagnóstico de "${s.title}".`),
+              html`Solicitar diagnóstico ${ARROW}`,
+              "project-link",
+            )}
+          </p>
+        </div>
+      </article>
+    </li>`;
+}
+
+/**
+ * "Para quem": abas que filtram as soluções por perfil na própria página.
+ * Os links levam ?para= na URL, então funcionam sem JavaScript e podem ser compartilhados;
+ * com JavaScript (client/audience.ts) o filtro acontece sem recarregar a página.
+ */
+function audience(): SafeHtml {
+  const tabs = [{ key: "todos", label: "Todos" }, ...AUDIENCES];
+  return html`
+    <section class="section audience" id="para-quem" aria-labelledby="para-quem-titulo" data-audience>
+      <div class="wrap">
+        ${sectionHead({
+          index: "03",
+          label: "Para quem",
+          id: "para-quem-titulo",
+          title: "Cada organização tem regras e riscos próprios.",
+          text: "Escolha o seu perfil e veja os serviços e soluções que implantamos na prática.",
+        })}
+        <div class="filter-bar" data-reveal>
+          <nav class="filter" aria-label="Filtrar soluções por perfil">
+            ${tabs.map(
+              (t) =>
+                html`<a href="?para=${t.key}#para-quem" data-filter="${t.key}"${t.key === "todos" ? html` aria-current="true"` : null}>${t.label}</a>`,
+            )}
+          </nav>
+          <p class="filter-status" role="status" data-filter-status>Mostrando todas as ${AUDIENCE_SOLUTIONS.length} soluções.</p>
+        </div>
+        <ul class="fit-list">${AUDIENCE_SOLUTIONS.map(audienceItem)}</ul>
+      </div>
+    </section>`;
+}
+
 function projectItem(p: Project, i: number): SafeHtml {
   const own = p.kind === "proprio";
   const links: SafeHtml[] = [];
@@ -214,7 +289,7 @@ function projects(): SafeHtml {
     <section class="section projects" id="projetos" data-section="projetos" aria-labelledby="projetos-titulo">
       <div class="wrap">
         ${sectionHead({
-          index: "03",
+          index: "04",
           label: "Projetos",
           id: "projetos-titulo",
           title: "Tecnologia aplicada na prática.",
@@ -234,7 +309,7 @@ function process(): SafeHtml {
     <section class="section process" id="processo" aria-labelledby="processo-titulo">
       <div class="wrap">
         ${sectionHead({
-          index: "04",
+          index: "05",
           label: "Como trabalhamos",
           id: "processo-titulo",
           title: "Do primeiro contato à evolução.",
@@ -259,7 +334,7 @@ function pillars(): SafeHtml {
   return html`
     <section class="section pillars" id="diferenciais" aria-labelledby="diferenciais-titulo">
       <div class="wrap">
-        ${sectionHead({ index: "05", label: "Diferenciais", id: "diferenciais-titulo", title: "Desenvolvemos com propósito." })}
+        ${sectionHead({ index: "06", label: "Diferenciais", id: "diferenciais-titulo", title: "Desenvolvemos com propósito." })}
         <ol class="pillar-list">
           ${PILLARS.map(
             (p, i) => html`
@@ -279,7 +354,7 @@ function faq(): SafeHtml {
   return html`
     <section class="section faq-section" id="duvidas" aria-labelledby="duvidas-titulo">
       <div class="wrap faq-grid">
-        ${sectionHead({ index: "06", label: "Dúvidas", id: "duvidas-titulo", title: "Dúvidas frequentes.", text: html`Não encontrou sua pergunta? ${ask}.` })}
+        ${sectionHead({ index: "07", label: "Dúvidas", id: "duvidas-titulo", title: "Dúvidas frequentes.", text: html`Não encontrou sua pergunta? ${ask}.` })}
         <div class="faq">
           ${FAQ.map((f) => html`<details data-reveal><summary>${f.question}</summary><p>${f.answer}</p></details>`)}
         </div>
@@ -315,7 +390,7 @@ function contact(): SafeHtml {
     <section class="contact" id="contato" data-section="contato" aria-labelledby="contato-titulo">
       <div class="wrap contact-grid">
         <div class="contact-info">
-          <p class="label" data-reveal><span>07</span>Contato</p>
+          <p class="label" data-reveal><span>08</span>Contato</p>
           <h2 id="contato-titulo" class="display" data-reveal="words">${words(CONTACT.title)}</h2>
           <p class="contact-lede" data-reveal>${CONTACT.text}</p>
           <p data-reveal>${externalLink(whatsappLink(), html`Conversar no WhatsApp ${ARROW}`, "btn btn-primary btn-lg")}</p>
@@ -401,7 +476,7 @@ export function renderHome(): RenderedPage {
       ${renderHeader(NAV, { href: "#contato", label: "Fale com a DevUp" })}
       ${stage()}
       <main id="conteudo">
-        ${hero()}${story()}${about()}${services()}${projects()}${process()}${pillars()}${faq()}${impact()}${contact()}
+        ${hero()}${story()}${about()}${services()}${audience()}${projects()}${process()}${pillars()}${faq()}${impact()}${contact()}
       </main>
       ${renderFooter()}
       ${whatsappFloat()}`,

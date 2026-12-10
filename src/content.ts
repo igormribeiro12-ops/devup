@@ -107,6 +107,115 @@ export const SERVICES: readonly Service[] = [
   },
 ];
 
+/** Perfis da seção "Para quem". A chave é o valor de ?para= na URL. */
+export type AudienceKey = "empresas" | "governo";
+
+export interface Audience {
+  key: AudienceKey;
+  label: string;
+}
+
+export const AUDIENCES: readonly Audience[] = [
+  { key: "empresas", label: "Empresas" },
+  { key: "governo", label: "Governo e entidades públicas" },
+];
+
+export interface AudienceSolution {
+  audience: AudienceKey;
+  /** Desenho do painel ao lado do texto (ver home.ts). */
+  icon: "infra" | "seguranca" | "governanca" | "contratacao" | "fiscalizacao" | "sistemas";
+  title: string;
+  summary: string;
+  deliverables: readonly string[];
+}
+
+export const AUDIENCE_SOLUTIONS: readonly AudienceSolution[] = [
+  {
+    audience: "empresas",
+    icon: "infra",
+    title: "Infraestrutura, Virtualização e Alta Disponibilidade",
+    summary:
+      "Servidores consolidados em virtualização, armazenamento redundante e ambiente preparado para não parar. " +
+      "Menos máquinas físicas, menos gasto com energia e manutenção e mais disponibilidade para a operação.",
+    deliverables: [
+      "Virtualização e consolidação de servidores (VMware, Proxmox e Hyper-V)",
+      "Storage redundante e alta disponibilidade",
+      "Monitoramento de servidores com Zabbix e Grafana",
+      "Locação de servidores e equipamentos (HaaS)",
+    ],
+  },
+  {
+    audience: "empresas",
+    icon: "seguranca",
+    title: "Cibersegurança, Backup e Proteção de Dados (LGPD)",
+    summary:
+      "Camadas de proteção dos servidores ao computador de cada colaborador, com cópias de segurança " +
+      "testadas e a empresa adequada à LGPD.",
+    deliverables: [
+      "Proteção de endpoints com Kaspersky",
+      "Backup na regra 3-2-1 com Veeam, com testes de restauração",
+      "Controle de acesso e endurecimento (hardening) de servidores",
+      "Adequação à LGPD: mapeamento de dados e políticas",
+    ],
+  },
+  {
+    audience: "empresas",
+    icon: "governanca",
+    title: "Governança de TI e Gestão de Fornecedores",
+    summary:
+      "Contratos, níveis de serviço e equipamentos sob controle, para a TI deixar de depender de improviso " +
+      "e de um único fornecedor.",
+    deliverables: [
+      "Auditoria de contratos e custos de TI",
+      "Definição e acompanhamento de SLAs",
+      "Homologação de hardware e padronização dos equipamentos",
+      "Plano de continuidade operacional",
+    ],
+  },
+  {
+    audience: "governo",
+    icon: "contratacao",
+    title: "Apoio Técnico à Contratação Pública (ETP e Termo de Referência)",
+    summary:
+      "Especificação técnica imparcial para o órgão comprar o que realmente precisa, a preço de mercado e com " +
+      "documentação que se sustenta diante dos órgãos de controle.",
+    deliverables: [
+      "Estudo Técnico Preliminar (ETP)",
+      "Termo de Referência com especificação imparcial",
+      "Pesquisa de preços fundamentada",
+      "Conformidade com a Lei 14.133/2021 e os órgãos de controle",
+    ],
+  },
+  {
+    audience: "governo",
+    icon: "fiscalizacao",
+    title: "Fiscalização e Gestão de Contratos de TIC",
+    summary:
+      "Apoio técnico ao fiscal e ao gestor do contrato para medir o que foi entregue, validar os níveis de serviço " +
+      "e registrar tudo de forma auditável.",
+    deliverables: [
+      "Medição e aceite técnico das entregas",
+      "Validação de SLAs e indicadores do contrato",
+      "Relatórios técnicos para o fiscal e o gestor",
+      "Governança pública digital",
+    ],
+  },
+  {
+    audience: "governo",
+    icon: "sistemas",
+    title: "Sistemas e Portais Públicos sob Medida",
+    summary:
+      "Portais, sistemas de gestão e serviços digitais feitos sob medida para o órgão, com dados protegidos " +
+      "e a rotina das secretarias organizada em um só lugar.",
+    deliverables: [
+      "Portais institucionais e de serviços ao cidadão",
+      "Sistemas de gestão sob medida para secretarias",
+      "Integração e automação de processos internos",
+      "Segurança, backup e monitoramento dos sistemas",
+    ],
+  },
+];
+
 /** Tecnologias e marcas com que trabalhamos (faixa abaixo das soluções). */
 export const TECHNOLOGIES: readonly string[] = [
   "VMware",
@@ -117,12 +226,6 @@ export const TECHNOLOGIES: readonly string[] = [
   "Red Hat",
   "Rocky Linux",
   "Docker",
-  "Fortinet",
-  "OPNsense",
-  "pfSense",
-  "MikroTik",
-  "Ubiquiti",
-  "Cisco",
   "Kaspersky",
   "Veeam",
   "Zabbix",
