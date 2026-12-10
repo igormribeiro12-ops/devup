@@ -4,7 +4,7 @@ export const SITE = {
   cnpj: "69.571.320/0001-06",
   origin: "https://devupsolutions.com.br",
   slogan: "Do zero ao digital.",
-  description: "Sistemas web sob medida, inteligência artificial, automação de processos, cibersegurança e criação de sites para empresas.",
+  description: "Sistemas web sob medida, inteligência artificial, automação de processos, cibersegurança e criação de sites para empresas e entidades públicas.",
   whatsappNumber: "5594991067008",
   whatsappDisplay: "+55 94 99106-7008",
   phoneSchema: "+55-94-99106-7008",

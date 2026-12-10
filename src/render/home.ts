@@ -182,7 +182,7 @@ function services(): SafeHtml {
 }
 
 /**
- * "Para quem": dois cartões grandes, um por perfil. Cada um leva à página própria do perfil
+ * "Para quem": dois cartões grandes, um por perfil. Cada um abre, em nova aba, a página própria do perfil
  * (render/profile.ts), onde ficam as soluções, o processo e as dúvidas daquele público.
  */
 function audience(): SafeHtml {
@@ -201,13 +201,13 @@ function audience(): SafeHtml {
             const page = PROFILE_PAGES[a.key];
             return html`
           <li data-reveal>
-            <a class="profile-card" href="${page.path}">
+            <a class="profile-card" href="${page.path}" target="_blank" rel="noopener noreferrer">
               <div class="profile-art" aria-hidden="true">${solutionArt(`pq-${page.art}`)}</div>
               <div class="profile-body">
                 <h3>${a.label}</h3>
                 <p>${page.card}</p>
                 <ul class="features">${AUDIENCE_SOLUTIONS.filter((s) => s.audience === a.key).map((s) => html`<li>${s.title}</li>`)}</ul>
-                <span class="profile-cta">Ver soluções para ${a.label.toLowerCase()} ${ARROW}</span>
+                <span class="profile-cta">Ver soluções para ${a.label.toLowerCase()} ${ARROW}<span class="sr-only"> (abre em nova aba)</span></span>
               </div>
             </a>
           </li>`;
@@ -432,7 +432,7 @@ export function renderHome(): RenderedPage {
     head: renderHead({
       title: "DevUp | Criação de sites e sistemas em Canaã dos Carajás e Parauapebas",
       description:
-        "Sistemas web sob medida, inteligência artificial, automação, cibersegurança e criação de sites para empresas em Canaã dos Carajás e Parauapebas. Fale direto com quem desenvolve pelo WhatsApp.",
+        "Sistemas web sob medida, inteligência artificial, automação, cibersegurança e criação de sites para empresas e entidades públicas em Canaã dos Carajás e Parauapebas. Fale direto com quem desenvolve pelo WhatsApp.",
       path: "/",
       jsonLd: JSON_LD,
     }),

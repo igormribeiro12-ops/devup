@@ -16,8 +16,9 @@ describe("seção Para quem da página inicial", () => {
 
   it("existe e tem só os dois cartões de perfil", () => {
     expect(section).not.toBe("");
-    const links = [...section.matchAll(/class="profile-card" href="([^"]+)"/g)].map((m) => m[1]);
+    const links = [...section.matchAll(/class="profile-card" href="([^"]+)" target="_blank" rel="noopener noreferrer"/g)].map((m) => m[1]);
     expect(links).toEqual(["/para-empresas", "/para-entidades-publicas"]);
+    expect(section.match(/\(abre em nova aba\)/g)?.length).toBe(2);
     expect(section).toContain(">Empresas<");
     expect(section).toContain(">Entidades públicas<");
   });

@@ -128,7 +128,7 @@ export function renderFooter(full = true): SafeHtml {
         <div class="footer-brand">
           ${brand()}
           <p class="footer-claim">Tecnologia que move negócios.</p>
-          <p class="footer-tagline">Sistemas, inteligência artificial, automação e desenvolvimento web para empresas.</p>
+          <p class="footer-tagline">Sistemas, inteligência artificial, automação e desenvolvimento web para empresas e entidades públicas.</p>
         </div>
         <nav aria-label="Rodapé">
           <h2 class="footer-h">Navegação</h2>
