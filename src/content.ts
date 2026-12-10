@@ -122,7 +122,7 @@ export const AUDIENCES: readonly Audience[] = [
 
 export interface AudienceSolution {
   audience: AudienceKey;
-  /** Desenho do painel ao lado do texto (ver home.ts). */
+  /** Ilustração ao lado do texto: desenho "pq-<icon>" em render/solution-art.ts. */
   icon: "infra" | "seguranca" | "governanca" | "contratacao" | "fiscalizacao" | "sistemas";
   title: string;
   summary: string;

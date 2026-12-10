@@ -27,6 +27,7 @@ const NAV: readonly NavLink[] = [
   { href: "#inicio", label: "Início" },
   { href: "#sobre", label: "Sobre" },
   { href: "#solucoes", label: "Soluções" },
+  { href: "#para-quem", label: "Para quem" },
   { href: "#projetos", label: "Projetos" },
   { href: "#contato", label: "Contato" },
 ];
@@ -180,16 +181,6 @@ function services(): SafeHtml {
     </section>`;
 }
 
-/** Desenhos em linha dos painéis da seção "Para quem" (viewBox 64x64, cor do texto). */
-const AUDIENCE_ICONS: Readonly<Record<AudienceSolution["icon"], SafeHtml>> = {
-  infra: html`<rect x="14" y="10" width="36" height="12" rx="2"/><rect x="14" y="26" width="36" height="12" rx="2"/><rect x="14" y="42" width="36" height="12" rx="2"/><path d="M20 16h10M20 32h10M20 48h10"/><circle cx="43" cy="16" r="1.6" fill="currentColor" stroke="none"/><circle cx="43" cy="32" r="1.6" fill="currentColor" stroke="none"/><circle cx="43" cy="48" r="1.6" fill="currentColor" stroke="none"/>`,
-  seguranca: html`<path d="M32 8 50 15v14c0 12-8 21-18 26-10-5-18-14-18-26V15Z"/><path d="m24 32 6 6 11-12"/>`,
-  governanca: html`<rect x="16" y="12" width="32" height="44" rx="3"/><path d="M26 12V9a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"/><path d="m22 27 3 3 5-6M34 27h9M22 40l3 3 5-6M34 40h9"/>`,
-  contratacao: html`<path d="M18 8h20l10 10v38H18Z"/><path d="M38 8v10h10"/><path d="M24 28h18M24 35h18M24 42h11"/>`,
-  fiscalizacao: html`<path d="M10 54h44"/><path d="M16 54V38h7v16M28.5 54V30h7v24M41 54V22h7v32"/><path d="m14 26 10-8 9 6 17-12"/><path d="M44 12h6v6"/>`,
-  sistemas: html`<rect x="8" y="10" width="48" height="34" rx="3"/><path d="M8 18h48M24 54h16M32 44v10M16 27h14M16 34h20"/><circle cx="13" cy="14" r="1.2" fill="currentColor" stroke="none"/><circle cx="17.5" cy="14" r="1.2" fill="currentColor" stroke="none"/><rect x="40" y="25" width="10" height="12" rx="1.5"/>`,
-};
-
 function audienceLabel(key: AudienceSolution["audience"]): string {
   return AUDIENCES.find((a) => a.key === key)?.label ?? key;
 }
@@ -198,9 +189,7 @@ function audienceItem(s: AudienceSolution, i: number): SafeHtml {
   return html`
     <li class="fit" data-para="${s.audience}">
       <article class="fit-card">
-        <div class="fit-art" aria-hidden="true">
-          <span class="fit-icon"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">${AUDIENCE_ICONS[s.icon]}</svg></span>
-        </div>
+        <div class="fit-art" aria-hidden="true">${solutionArt(`pq-${s.icon}`)}</div>
         <div class="fit-body">
           <div class="meta">
             <span class="tag">${audienceLabel(s.audience)}</span>
@@ -229,7 +218,7 @@ function audienceItem(s: AudienceSolution, i: number): SafeHtml {
 function audience(): SafeHtml {
   const tabs = [{ key: "todos", label: "Todos" }, ...AUDIENCES];
   return html`
-    <section class="section audience" id="para-quem" aria-labelledby="para-quem-titulo" data-audience>
+    <section class="section audience" id="para-quem" data-section="para-quem" aria-labelledby="para-quem-titulo" data-audience>
       <div class="wrap">
         ${sectionHead({
           index: "03",
