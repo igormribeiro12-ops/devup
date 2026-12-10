@@ -1,4 +1,5 @@
 /** Todo o texto do site. Para editar o conteúdo, mexa só aqui. */
+import { SITE } from "./config";
 
 export interface Service {
   id: string;
@@ -24,6 +25,10 @@ export interface Project {
   featured?: boolean;
   /** Link público do projeto, quando existir. Sem link, o card mostra só o contato. */
   url?: string;
+  /** Texto do link (padrão: "Ver projeto"). */
+  urlLabel?: string;
+  /** Linha curta abaixo dos links, ex.: o endereço do sistema. */
+  urlNote?: string;
 }
 
 export interface Faq {
@@ -457,6 +462,9 @@ export const PROJECTS: readonly Project[] = [
       "Contratos em PDF com os dados do cliente",
       "Perfis de acesso e histórico de atividades",
     ],
+    url: SITE.staffPanel,
+    urlLabel: "Acessar o painel dos funcionários",
+    urlNote: "sistema.devupsolutions.com.br · sistema da própria DevUp, com acesso restrito à equipe",
   },
   {
     name: "Landing page de captação",

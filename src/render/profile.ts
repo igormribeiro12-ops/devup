@@ -69,6 +69,7 @@ export function renderProfile(key: AudienceKey): RenderedPage {
       ${renderHeader(NAV, { href: "#contato", label: "Fale com a DevUp" })}
       <main id="conteudo">
         <section class="profile-hero" aria-labelledby="perfil-titulo">
+          <canvas class="hero-plexus" aria-hidden="true"></canvas>
           <div class="wrap profile-hero-grid">
             <div class="profile-hero-text">
               <nav class="crumbs" aria-label="Você está em">

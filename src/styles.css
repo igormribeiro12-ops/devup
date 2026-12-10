@@ -564,8 +564,9 @@ main { position: relative; z-index: 1; overflow-x: clip; }
 .profile-card:hover .profile-cta .arrow { transform: translateX(4px); }
 
 /* Páginas de perfil (/para-empresas e /para-entidades-publicas) */
-.profile-hero { position: relative; padding: calc(var(--header-h) + clamp(40px, 7vw, 96px)) 0 clamp(64px, 9vw, 120px); background: var(--bg); }
-.profile-hero-grid { display: grid; gap: clamp(40px, 6vw, 72px); align-items: center; }
+.profile-hero { position: relative; overflow: clip; padding: calc(var(--header-h) + clamp(40px, 7vw, 96px)) 0 clamp(64px, 9vw, 120px); background: var(--bg); }
+/* A mesma constelação de partículas da abertura da home fica atrás do conteúdo. */
+.profile-hero-grid { position: relative; z-index: 1; display: grid; gap: clamp(40px, 6vw, 72px); align-items: center; }
 @media (min-width: 1000px) { .profile-hero-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } }
 .profile-hero-text { display: grid; gap: 24px; align-content: start; }
 .profile-title { font-size: clamp(2.4rem, 5.6vw, 4.6rem); font-weight: 600; letter-spacing: -0.045em; line-height: 0.98; text-transform: uppercase; max-width: 16ch; }
@@ -647,6 +648,7 @@ main { position: relative; z-index: 1; overflow-x: clip; }
 .project-link:hover { color: var(--accent-2); border-color: var(--accent); }
 .project-link .arrow { transition: transform .35s var(--ease-out); }
 .project-link:hover .arrow { transform: translateX(4px); }
+.project-note { font: 400 0.78rem/1.5 var(--mono); letter-spacing: 0.02em; color: var(--muted); }
 
 .note { margin-top: clamp(56px, 7vw, 96px); max-width: 70ch; font-size: 0.9rem; color: var(--muted); }
 

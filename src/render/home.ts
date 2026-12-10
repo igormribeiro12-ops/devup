@@ -220,7 +220,7 @@ function audience(): SafeHtml {
 function projectItem(p: Project, i: number): SafeHtml {
   const own = p.kind === "proprio";
   const links: SafeHtml[] = [];
-  if (p.url) links.push(externalLink(p.url, html`Ver projeto ${ARROW}`, "project-link"));
+  if (p.url) links.push(externalLink(p.url, html`${p.urlLabel ?? "Ver projeto"} ${ARROW}`, "project-link"));
   if (!own) {
     links.push(
       externalLink(
@@ -245,6 +245,7 @@ function projectItem(p: Project, i: number): SafeHtml {
         <p>${p.summary}</p>
         ${p.features ? html`<ul class="features">${p.features.map((f) => html`<li>${f}</li>`)}</ul>` : null}
         ${links.length > 0 ? html`<p class="project-links">${links}</p>` : null}
+        ${p.urlNote ? html`<p class="project-note">${p.urlNote}</p>` : null}
       </div>
     </article>`;
 }
