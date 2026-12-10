@@ -1,13 +1,8 @@
-import { setupAudience } from "./audience";
 import { setupNav } from "./nav";
 
 document.documentElement.classList.add("js");
 
 const nav = setupNav();
-
-// Filtro da seção "Para quem": roda já, para um link com ?para= abrir com a aba certa sem piscar.
-const audience = document.querySelector<HTMLElement>("[data-audience]");
-if (audience) setupAudience(audience);
 
 // Animações e 3D só na página inicial; as outras páginas não baixam esse código.
 if (document.getElementById("inicio")) {

@@ -117,8 +117,152 @@ export interface Audience {
 
 export const AUDIENCES: readonly Audience[] = [
   { key: "empresas", label: "Empresas" },
-  { key: "governo", label: "Governo e entidades públicas" },
+  { key: "governo", label: "Entidades públicas" },
 ];
+
+/** Página própria de cada perfil (mini-site com as soluções, o processo e as dúvidas daquele público). */
+export interface ProfilePage {
+  key: AudienceKey;
+  /** Caminho da página, sem .html. */
+  path: string;
+  /** Ilustração grande: desenho "pq-<art>" em render/solution-art.ts. */
+  art: "empresas" | "entidades";
+  /** Texto do cartão grande na página inicial. */
+  card: string;
+  seoTitle: string;
+  seoDescription: string;
+  eyebrow: string;
+  title: string;
+  lede: string;
+  /** Mensagem pronta do botão de diagnóstico no WhatsApp. */
+  quote: string;
+  challengesTitle: string;
+  challenges: readonly Step[];
+  steps: readonly Step[];
+  faq: readonly Faq[];
+}
+
+export const PROFILE_PAGES: Readonly<Record<AudienceKey, ProfilePage>> = {
+  empresas: {
+    key: "empresas",
+    path: "/para-empresas",
+    art: "empresas",
+    card: "Infraestrutura, cibersegurança, backup e governança de TI para a operação não parar e os dados ficarem protegidos.",
+    seoTitle: "Soluções de TI para empresas | DevUp",
+    seoDescription:
+      "Infraestrutura e virtualização, cibersegurança, backup, LGPD e governança de TI para empresas em Canaã dos Carajás e Parauapebas. Fale direto com quem implanta.",
+    eyebrow: "Para empresas",
+    title: "Tecnologia que mantém a sua empresa funcionando.",
+    lede:
+      "Infraestrutura estável, dados protegidos e fornecedores de TI sob controle, com quem planeja e implanta falando direto com você.",
+    quote: "Olá! Gostaria de solicitar um diagnóstico de TI para a minha empresa.",
+    challengesTitle: "Problemas que custam caro e têm solução.",
+    challenges: [
+      {
+        title: "Servidor parado, operação parada",
+        text: "Virtualização e redundância para que uma falha de equipamento não interrompa o trabalho da equipe.",
+      },
+      {
+        title: "Backup que ninguém testou",
+        text: "Cópias na regra 3-2-1, com testes de restauração periódicos, para os dados voltarem quando for preciso.",
+      },
+      {
+        title: "Dados pessoais sem controle",
+        text: "Mapeamento de dados, controle de acesso e políticas para a empresa se adequar à LGPD.",
+      },
+      {
+        title: "Contratos de TI caros e sem SLA",
+        text: "Auditoria de contratos, níveis de serviço definidos e equipamentos padronizados.",
+      },
+    ],
+    steps: [
+      { title: "Diagnóstico", text: "Levantamos servidores, backups, acessos e contratos para entender os riscos reais." },
+      { title: "Plano", text: "Priorizamos o que resolver primeiro, com escopo, prazo e investimento claros." },
+      { title: "Implantação", text: "Executamos por etapas, sem parar a operação, documentando cada mudança." },
+      { title: "Acompanhamento", text: "Monitoramos o ambiente e evoluímos a solução conforme a empresa cresce." },
+    ],
+    faq: [
+      {
+        question: "Vocês atendem empresas de qualquer tamanho?",
+        answer:
+          "Sim. O diagnóstico mostra o que faz sentido para o tamanho e o momento da empresa, sem empurrar estrutura que não será usada.",
+      },
+      {
+        question: "É preciso parar a operação para implantar?",
+        answer: "Não. As mudanças são planejadas por etapas e feitas em horários combinados com a equipe.",
+      },
+      {
+        question: "Como funciona a locação de equipamentos (HaaS)?",
+        answer:
+          "A empresa usa servidores e equipamentos por mensalidade, sem precisar comprá-los. Prazo, manutenção e condições ficam definidos na proposta.",
+      },
+      {
+        question: "Como começa?",
+        answer: "Por uma conversa pelo WhatsApp. Depois do diagnóstico, enviamos a proposta com escopo e valor definidos.",
+      },
+    ],
+  },
+  governo: {
+    key: "governo",
+    path: "/para-entidades-publicas",
+    art: "entidades",
+    card: "Apoio técnico à contratação, fiscalização de contratos de TIC e sistemas e portais sob medida para órgãos e entidades públicas.",
+    seoTitle: "Soluções de TI para entidades públicas | DevUp",
+    seoDescription:
+      "ETP e Termo de Referência, fiscalização de contratos de TIC e sistemas e portais públicos sob medida para órgãos e entidades públicas, em linha com a Lei 14.133/2021.",
+    eyebrow: "Para entidades públicas",
+    title: "Tecnologia pública com segurança e conformidade.",
+    lede:
+      "Apoio técnico do planejamento da contratação à fiscalização do contrato, e sistemas sob medida para o serviço público.",
+    quote: "Olá! Represento uma entidade pública e gostaria de conversar sobre um diagnóstico técnico.",
+    challengesTitle: "Contratações de TI mais seguras, do início ao fim.",
+    challenges: [
+      {
+        title: "Especificação que direciona ou deixa brechas",
+        text: "ETP e Termo de Referência com especificação técnica imparcial e fundamentada.",
+      },
+      {
+        title: "Preço estimado sem base",
+        text: "Pesquisa de preços documentada, alinhada à Lei 14.133/2021.",
+      },
+      {
+        title: "Contrato sem medição das entregas",
+        text: "Apoio ao fiscal na medição, no aceite técnico e na validação dos níveis de serviço.",
+      },
+      {
+        title: "Processos internos no papel",
+        text: "Sistemas e portais sob medida para as secretarias e para o atendimento ao cidadão.",
+      },
+    ],
+    steps: [
+      { title: "Diagnóstico", text: "Entendemos a demanda do órgão, o cenário atual e as exigências legais." },
+      { title: "Planejamento", text: "Apoiamos a elaboração do ETP, do Termo de Referência e da pesquisa de preços." },
+      { title: "Execução", text: "Desenvolvemos ou acompanhamos a entrega, com relatórios técnicos em cada etapa." },
+      { title: "Fiscalização", text: "Apoiamos a medição, o aceite e a gestão do contrato até o fim da vigência." },
+    ],
+    faq: [
+      {
+        question: "Como um órgão público pode contratar a DevUp?",
+        answer:
+          "Pelas modalidades previstas na Lei 14.133/2021, conforme o objeto e o valor. Enviamos a documentação da empresa e a proposta técnica e comercial quando solicitadas.",
+      },
+      {
+        question: "Vocês atendem municípios pequenos?",
+        answer:
+          "Sim. O apoio é dimensionado para a estrutura de cada órgão, de uma prefeitura de município pequeno a secretarias maiores.",
+      },
+      {
+        question: "Os sistemas seguem a LGPD?",
+        answer:
+          "Sim. Os sistemas são desenvolvidos com controle de acesso, registro das operações e proteção dos dados pessoais tratados pelo órgão.",
+      },
+      {
+        question: "Como começa?",
+        answer: "Por uma conversa pelo WhatsApp. Depois do diagnóstico, enviamos a proposta com escopo e valor definidos.",
+      },
+    ],
+  },
+};
 
 export interface AudienceSolution {
   audience: AudienceKey;

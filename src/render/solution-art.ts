@@ -227,6 +227,54 @@ const ART: Readonly<Record<string, (p: string) => SafeHtml>> = {
 
   /* ---- Seção "Para quem" (ids pq-*) ---- */
 
+  /** Cartão "Empresas": prédio comercial, painel de indicadores e selo de proteção. */
+  "pq-empresas": (p) => html`
+    <path d="M36 150h248" stroke="#ffffff" stroke-opacity=".14"/>
+    ${glass(p, 112, 26, 76, 124, 6)}
+    ${[0, 1, 2, 3, 4, 5].map((r) =>
+      [0, 1, 2].map(
+        (c) => html`<rect x="${122 + c * 20}" y="${38 + r * 16}" width="14" height="9" rx="1.5" fill="${(r + c) % 4 === 1 ? "url(#" + p + "-g)" : "#ffffff"}" fill-opacity="${(r + c) % 4 === 1 ? ".75" : ".08"}"/>`,
+      ),
+    )}
+    <rect x="142" y="132" width="16" height="18" rx="1.5" fill="#ffffff" fill-opacity=".12"/>
+    ${glass(p, 194, 72, 54, 78, 6)}
+    ${[0, 1, 2, 3].map((r) =>
+      [0, 1].map((c) => html`<rect x="${203 + c * 20}" y="${83 + r * 15}" width="14" height="8" rx="1.5" fill="#ffffff" fill-opacity="${r === 1 && c === 0 ? ".5" : ".08"}"/>`),
+    )}
+    <g class="fx-float">
+      ${front(p, 26, 46, 76, 58, 8)}
+      <rect x="36" y="56" width="24" height="3.5" rx="1.75" fill="#ffffff" fill-opacity=".4"/>
+      <g fill="url(#${p}-g)">${[12, 20, 16, 26].map((h, i) => html`<rect class="fx-bar fx-d${i + 1}" x="${38 + i * 14}" y="${96 - h}" width="8" height="${h}" rx="2"/>`)}</g>
+    </g>
+    <g class="fx-float-b">
+      <circle cx="268" cy="52" r="20" fill="${INK}" stroke="url(#${p}-g)" stroke-width="1.6"/>
+      <path d="M268 40 278 44v7c0 6-4.5 10-10 12.5-5.5-2.5-10-6.5-10-12.5v-7z" fill="none" stroke="${CYAN}" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="m263.5 51.5 3 3 6-6.5" fill="none" stroke="${CYAN}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>`,
+
+  /** Cartão "Entidades públicas": prédio público com colunas, documento aprovado e portal de serviços. */
+  "pq-entidades": (p) => html`
+    <path d="M36 152h248" stroke="#ffffff" stroke-opacity=".14"/>
+    <path d="M100 74 160 44l60 30z" fill="url(#${p}-glass)" stroke="url(#${p}-g)" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="160" cy="62" r="5" fill="url(#${p}-g)"/>
+    <rect x="102" y="74" width="116" height="10" rx="1.5" fill="url(#${p}-glass)" stroke="#ffffff" stroke-opacity=".18"/>
+    ${[0, 1, 2, 3, 4].map((i) => html`<rect x="${112 + i * 22}" y="88" width="8" height="46" rx="1.5" fill="url(#${p}-glass)" stroke="#ffffff" stroke-opacity=".2"/>`)}
+    <rect x="104" y="134" width="112" height="7" rx="1.5" fill="url(#${p}-glass)" stroke="#ffffff" stroke-opacity=".16"/>
+    <rect x="96" y="141" width="128" height="7" rx="1.5" fill="url(#${p}-glass)" stroke="#ffffff" stroke-opacity=".16"/>
+    <g class="fx-float">
+      ${front(p, 26, 54, 60, 76, 8)}
+      <rect x="36" y="64" width="26" height="4" rx="2" fill="url(#${p}-g)"/>
+      <g fill="#ffffff" fill-opacity=".2"><rect x="36" y="74" width="40" height="3" rx="1.5"/><rect x="36" y="81" width="34" height="3" rx="1.5"/><rect x="36" y="88" width="38" height="3" rx="1.5"/></g>
+      <circle cx="66" cy="112" r="9" fill="none" stroke="${CYAN}" stroke-width="1.6"/>
+      <path d="m62 112 3 3 5.5-6" fill="none" stroke="${CYAN}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g class="fx-float-b">
+      ${front(p, 234, 42, 64, 70, 8)}
+      ${dots(242, 51)}
+      <path d="M234 58h64" stroke="#ffffff" stroke-opacity=".1"/>
+      ${[0, 1, 2, 3].map((i) => html`<rect x="${242 + (i % 2) * 26}" y="${66 + Math.floor(i / 2) * 20}" width="22" height="14" rx="3" fill="${i === 0 ? "url(#" + p + "-g)" : "#ffffff"}" fill-opacity="${i === 0 ? ".8" : ".07"}"/>`)}
+    </g>`,
+
   /** Infraestrutura: dois servidores replicando para o hipervisor, com máquinas virtuais em cima. */
   "pq-infra": (p) => {
     const rack = (x: number): SafeHtml => html`
@@ -237,7 +285,6 @@ const ART: Readonly<Record<string, (p: string) => SafeHtml>> = {
           <circle class="fx-blink fx-d${i + 1}" cx="${x + 36}" cy="${49.5 + i * 27}" r="2.4" fill="${i === 2 ? "#1E7BFF" : CYAN}"/>`,
       )}`;
     return html`
-    <circle cx="160" cy="92" r="86" fill="url(#${p}-halo)"/>
     ${rack(18)}
     ${rack(252)}
     <g fill="none" stroke="url(#${p}-g)" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="4 8">
@@ -263,7 +310,6 @@ const ART: Readonly<Record<string, (p: string) => SafeHtml>> = {
       </g>
       <path d="M${x} ${y + 10}c0 3 7 5.5 16 5.5s16-2.5 16-5.5" fill="none" stroke="#ffffff" stroke-opacity=".2"/>`;
     return html`
-    <circle cx="124" cy="88" r="84" fill="url(#${p}-halo)"/>
     ${glass(p, 36, 26, 156, 100, 10)}
     <rect x="46" y="36" width="136" height="80" rx="6" fill="${INK}" fill-opacity=".7"/>
     <path d="M24 132h180l-10 12H34z" fill="url(#${p}-glass)" stroke="#ffffff" stroke-opacity=".14"/>
@@ -283,12 +329,11 @@ const ART: Readonly<Record<string, (p: string) => SafeHtml>> = {
       <path d="M254 138a12 12 0 0 1 2-23 15 15 0 0 1 28 3 10 10 0 0 1 2 20z" fill="${INK}" stroke="url(#${p}-g)" stroke-width="1.6" stroke-linejoin="round"/>
       <path d="M270 132v-10m-4 4 4-4 4 4" fill="none" stroke="${CYAN}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
-    <g font-family="IBM Plex Mono, monospace" font-size="9" fill="#ffffff" fill-opacity=".45"><text x="290" y="46">1</text><text x="290" y="88">2</text><text x="292" y="134">3</text></g>`;
+    <g font-family="IBM Plex Mono, monospace" font-size="9" fill="#ffffff" fill-opacity=".45"><text x="290" y="46">1</text><text x="290" y="88">2</text><text x="298" y="136">3</text></g>`;
   },
 
   /** Governança e fornecedores: contrato com checklist, medidor de SLA e lista de fornecedores. */
   "pq-governanca": (p) => html`
-    <circle cx="150" cy="90" r="88" fill="url(#${p}-halo)"/>
     ${glass(p, 30, 18, 124, 146, 10)}
     <rect x="44" y="32" width="60" height="7" rx="3.5" fill="url(#${p}-g)"/>
     <g fill="#ffffff" fill-opacity=".16"><rect x="44" y="46" width="94" height="3" rx="1.5"/><rect x="44" y="53" width="80" height="3" rx="1.5"/></g>
@@ -318,7 +363,6 @@ const ART: Readonly<Record<string, (p: string) => SafeHtml>> = {
 
   /** Contratação pública: ETP e Termo de Referência, com a pesquisa de preços sob a lupa. */
   "pq-contratacao": (p) => html`
-    <circle cx="160" cy="90" r="88" fill="url(#${p}-halo)"/>
     ${glass(p, 62, 14, 112, 140, 10)}
     <rect x="76" y="28" width="30" height="6" rx="3" fill="#ffffff" fill-opacity=".3"/>
     <g fill="#ffffff" fill-opacity=".1"><rect x="76" y="42" width="80" height="3" rx="1.5"/><rect x="76" y="49" width="64" height="3" rx="1.5"/></g>
@@ -346,7 +390,6 @@ const ART: Readonly<Record<string, (p: string) => SafeHtml>> = {
 
   /** Fiscalização de contratos: medição das entregas na linha do tempo e SLAs acompanhados. */
   "pq-fiscalizacao": (p) => html`
-    <circle cx="150" cy="92" r="88" fill="url(#${p}-halo)"/>
     ${glass(p, 22, 20, 232, 140, 12)}
     ${dots(36, 33)}
     <path d="M22 44h232" stroke="#ffffff" stroke-opacity=".08"/>
@@ -374,7 +417,6 @@ const ART: Readonly<Record<string, (p: string) => SafeHtml>> = {
 
   /** Sistemas e portais públicos: portal de serviços ao cidadão e o mesmo serviço no celular. */
   "pq-sistemas": (p) => html`
-    <circle cx="150" cy="90" r="88" fill="url(#${p}-halo)"/>
     ${glass(p, 22, 18, 214, 144, 12)}
     ${dots(36, 31)}
     <rect x="80" y="25" width="104" height="11" rx="5.5" fill="#ffffff" fill-opacity=".06"/>

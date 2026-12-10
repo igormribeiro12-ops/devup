@@ -67,6 +67,8 @@ export default defineConfig({
         index: resolve(root, "index.html"),
         privacidade: resolve(root, "politica-de-privacidade.html"),
         termos: resolve(root, "termos-de-uso.html"),
+        paraEmpresas: resolve(root, "para-empresas.html"),
+        paraEntidades: resolve(root, "para-entidades-publicas.html"),
         notFound: resolve(root, "404.html"),
       },
     },

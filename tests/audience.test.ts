@@ -1,50 +1,68 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { readFilter } from "../src/client/audience";
 import { renderHome } from "../src/render/home";
+import { PAGES } from "../src/render/pages";
 
-describe("readFilter", () => {
-  it("lê os perfis válidos de ?para=", () => {
-    expect(readFilter("?para=empresas")).toBe("empresas");
-    expect(readFilter("?para=governo")).toBe("governo");
-    expect(readFilter("?para=todos")).toBe("todos");
-    expect(readFilter("?utm_source=x&para=GOVERNO")).toBe("governo");
+const NETWORK = /Fortinet|OPNsense|pfSense|MikroTik|Ubiquiti|Cisco|Wi-Fi|VPN|firewall|perímetro|\bredes?\b/i;
+const THIRD_SECTOR = /\bONGs?\b|associaç|instituto|terceiro setor/i;
+
+function sectionOf(body: string, id: string): string {
+  const start = body.indexOf(`id="${id}"`);
+  return start < 0 ? "" : body.slice(start, body.indexOf("</section>", start));
+}
+
+describe("seção Para quem da página inicial", () => {
+  const section = sectionOf(renderHome().body.toString(), "para-quem");
+
+  it("existe e tem só os dois cartões de perfil", () => {
+    expect(section).not.toBe("");
+    const links = [...section.matchAll(/class="profile-card" href="([^"]+)"/g)].map((m) => m[1]);
+    expect(links).toEqual(["/para-empresas", "/para-entidades-publicas"]);
+    expect(section).toContain(">Empresas<");
+    expect(section).toContain(">Entidades públicas<");
   });
 
-  it("valor ausente ou desconhecido vira todos", () => {
-    expect(readFilter("")).toBe("todos");
-    expect(readFilter("?para=")).toBe("todos");
-    expect(readFilter("?para=ongs")).toBe("todos");
+  it("não tem mais as abas de filtro", () => {
+    expect(section).not.toContain("data-filter");
+    expect(section).not.toContain("?para=");
+  });
+
+  it("não cita terceiro setor nem serviços de redes", () => {
+    expect(section).not.toMatch(THIRD_SECTOR);
+    expect(section).not.toMatch(NETWORK);
   });
 });
 
-describe("seção Para quem", () => {
-  const page = renderHome();
+describe.each([
+  ["para-empresas.html", "/para-empresas", "Empresas"],
+  ["para-entidades-publicas.html", "/para-entidades-publicas", "Entidades públicas"],
+] as const)("página %s", (file, path, name) => {
+  const page = PAGES[file]();
+  const head = page.head.toString();
   const body = page.body.toString();
-  const start = body.indexOf('id="para-quem"');
-  const section = body.slice(start, body.indexOf("</section>", start));
 
-  it("existe na página inicial", () => {
-    expect(start).toBeGreaterThan(-1);
+  it("tem endereço canônico, trilha e as seções do mini-site", () => {
+    expect(head).toContain(`<link rel="canonical" href="https://devupsolutions.com.br${path}">`);
+    expect(body).toContain(`<li aria-current="page">${name}</li>`);
+    for (const id of ["desafios", "solucoes", "como-trabalhamos", "duvidas", "contato"]) {
+      expect(body).toContain(`id="${id}"`);
+    }
   });
 
-  it("tem só as abas Todos, Empresas e Governo, com Todos ativa", () => {
-    const tabs = [...section.matchAll(/data-filter="([^"]+)"/g)].map((m) => m[1]);
-    expect(tabs).toEqual(["todos", "empresas", "governo"]);
-    expect(section).toMatch(/data-filter="todos" aria-current="true"/);
-    expect(section).toContain('href="?para=empresas#para-quem"');
-    expect(section).toContain('href="?para=governo#para-quem"');
+  it("mostra as três categorias de soluções do perfil", () => {
+    expect(body.match(/class="fit-card"/g)?.length).toBe(3);
   });
 
-  it("tem três soluções para cada perfil", () => {
-    expect(section.match(/data-para="empresas"/g)?.length).toBe(3);
-    expect(section.match(/data-para="governo"/g)?.length).toBe(3);
+  it("não carrega a abertura animada da página inicial", () => {
+    expect(body).not.toContain('id="inicio"');
   });
 
-  it("não oferece serviços nem marcas de redes", () => {
-    expect(section).not.toMatch(/Fortinet|OPNsense|pfSense|MikroTik|Ubiquiti|Cisco|Wi-Fi|VPN|firewall|perímetro|\bredes?\b/i);
+  it("não cita terceiro setor nem serviços de redes", () => {
+    expect(body).not.toMatch(THIRD_SECTOR);
+    expect(body).not.toMatch(NETWORK);
   });
 
-  it("não cita ONGs, associações, institutos nem terceiro setor", () => {
-    expect(section).not.toMatch(/\bONGs?\b|associaç|instituto|terceiro setor/i);
+  it("está no sitemap", () => {
+    expect(readFileSync(new URL("../public/sitemap.xml", import.meta.url), "utf8")).toContain(`https://devupsolutions.com.br${path}<`);
   });
 });

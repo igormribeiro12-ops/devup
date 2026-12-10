@@ -36,6 +36,8 @@ Conversa, planejamento (funcionalidades, estrutura, tecnologia, prazo e investim
 
 - [Página inicial](https://devupsolutions.com.br/): soluções, projetos, processo, perguntas frequentes e contato.
 - [Sobre a DevUp](https://devupsolutions.com.br/#sobre): nossa história e como trabalhamos.
+- [Para empresas](https://devupsolutions.com.br/para-empresas): infraestrutura e virtualização, cibersegurança, backup e LGPD, governança de TI e gestão de fornecedores.
+- [Para entidades públicas](https://devupsolutions.com.br/para-entidades-publicas): apoio técnico à contratação (ETP e Termo de Referência), fiscalização de contratos de TIC e sistemas e portais públicos sob medida.
 - [Contato](https://devupsolutions.com.br/#contato): WhatsApp e Instagram.
 - [Política de privacidade](https://devupsolutions.com.br/politica-de-privacidade): como o site trata as informações dos visitantes.
 - [Termos de uso](https://devupsolutions.com.br/termos-de-uso): regras de uso do site.

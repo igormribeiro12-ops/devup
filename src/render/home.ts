@@ -14,7 +14,7 @@ import {
   STEPS,
   STORY,
   TECHNOLOGIES,
-  type AudienceSolution,
+  PROFILE_PAGES,
   type Project,
 } from "../content";
 import { html, type SafeHtml } from "../lib/html";
@@ -32,21 +32,21 @@ const NAV: readonly NavLink[] = [
   { href: "#contato", label: "Contato" },
 ];
 
-const ARROW = html`<svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+export const ARROW = html`<svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 /**
  * Quebra o texto em palavras para a revelação por máscara.
  * Os espaços continuam no texto: leitores de tela e buscadores leem a frase inteira.
  */
-function words(text: string): SafeHtml {
+export function words(text: string): SafeHtml {
   return html`${text.split(" ").map((w, i) => html`${i > 0 ? " " : null}<span class="w"><span class="wi">${w}</span></span>`)}`;
 }
 
-function two(n: number): string {
+export function two(n: number): string {
   return String(n).padStart(2, "0");
 }
 
-function sectionHead(o: { index: string; label: string; id: string; title: string; text?: SafeHtml | string }): SafeHtml {
+export function sectionHead(o: { index: string; label: string; id: string; title: string; text?: SafeHtml | string }): SafeHtml {
   return html`
     <div class="section-head">
       <p class="label" data-reveal><span>${o.index}</span>${o.label}</p>
@@ -181,44 +181,13 @@ function services(): SafeHtml {
     </section>`;
 }
 
-function audienceLabel(key: AudienceSolution["audience"]): string {
-  return AUDIENCES.find((a) => a.key === key)?.label ?? key;
-}
-
-function audienceItem(s: AudienceSolution, i: number): SafeHtml {
-  return html`
-    <li class="fit" data-para="${s.audience}">
-      <article class="fit-card">
-        <div class="fit-art" aria-hidden="true">${solutionArt(`pq-${s.icon}`)}</div>
-        <div class="fit-body">
-          <div class="meta">
-            <span class="tag">${audienceLabel(s.audience)}</span>
-            <span class="num" aria-hidden="true">${two(i + 1)}</span>
-          </div>
-          <h3>${s.title}</h3>
-          <p>${s.summary}</p>
-          <ul class="features" aria-label="Entregas">${s.deliverables.map((d) => html`<li>${d}</li>`)}</ul>
-          <p class="project-links">
-            ${externalLink(
-              whatsappLink(`Olá! Gostaria de solicitar um diagnóstico de "${s.title}".`),
-              html`Solicitar diagnóstico ${ARROW}`,
-              "project-link",
-            )}
-          </p>
-        </div>
-      </article>
-    </li>`;
-}
-
 /**
- * "Para quem": abas que filtram as soluções por perfil na própria página.
- * Os links levam ?para= na URL, então funcionam sem JavaScript e podem ser compartilhados;
- * com JavaScript (client/audience.ts) o filtro acontece sem recarregar a página.
+ * "Para quem": dois cartões grandes, um por perfil. Cada um leva à página própria do perfil
+ * (render/profile.ts), onde ficam as soluções, o processo e as dúvidas daquele público.
  */
 function audience(): SafeHtml {
-  const tabs = [{ key: "todos", label: "Todos" }, ...AUDIENCES];
   return html`
-    <section class="section audience" id="para-quem" data-section="para-quem" aria-labelledby="para-quem-titulo" data-audience>
+    <section class="section audience" id="para-quem" data-section="para-quem" aria-labelledby="para-quem-titulo">
       <div class="wrap">
         ${sectionHead({
           index: "03",
@@ -227,16 +196,23 @@ function audience(): SafeHtml {
           title: "Cada organização tem regras e riscos próprios.",
           text: "Escolha o seu perfil e veja os serviços e soluções que implantamos na prática.",
         })}
-        <div class="filter-bar" data-reveal>
-          <nav class="filter" aria-label="Filtrar soluções por perfil">
-            ${tabs.map(
-              (t) =>
-                html`<a href="?para=${t.key}#para-quem" data-filter="${t.key}"${t.key === "todos" ? html` aria-current="true"` : null}>${t.label}</a>`,
-            )}
-          </nav>
-          <p class="filter-status" role="status" data-filter-status>Mostrando todas as ${AUDIENCE_SOLUTIONS.length} soluções.</p>
-        </div>
-        <ul class="fit-list">${AUDIENCE_SOLUTIONS.map(audienceItem)}</ul>
+        <ul class="profiles">
+          ${AUDIENCES.map((a) => {
+            const page = PROFILE_PAGES[a.key];
+            return html`
+          <li data-reveal>
+            <a class="profile-card" href="${page.path}">
+              <div class="profile-art" aria-hidden="true">${solutionArt(`pq-${page.art}`)}</div>
+              <div class="profile-body">
+                <h3>${a.label}</h3>
+                <p>${page.card}</p>
+                <ul class="features">${AUDIENCE_SOLUTIONS.filter((s) => s.audience === a.key).map((s) => html`<li>${s.title}</li>`)}</ul>
+                <span class="profile-cta">Ver soluções para ${a.label.toLowerCase()} ${ARROW}</span>
+              </div>
+            </a>
+          </li>`;
+          })}
+        </ul>
       </div>
     </section>`;
 }
@@ -366,7 +342,7 @@ function impact(): SafeHtml {
 }
 
 /** Botão fixo do WhatsApp no canto da tela. */
-function whatsappFloat(): SafeHtml {
+export function whatsappFloat(): SafeHtml {
   return externalLink(
     whatsappLink(),
     html`<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg><span class="sr-only">Conversar no WhatsApp</span>`,
