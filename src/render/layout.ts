@@ -59,7 +59,7 @@ export function externalLink(href: string, label: HtmlValue, className?: string)
 function brand(): SafeHtml {
   return html`
     <a class="brand" href="/" aria-label="${SITE.name}, página inicial">
-      <img src="/img/logo-d.svg" alt="" width="32" height="32">
+      <img src="/img/logo-d.svg" alt="DevUp" width="32" height="32">
       <span class="brand-name" aria-hidden="true">Dev<span>Up</span></span>
     </a>`;
 }

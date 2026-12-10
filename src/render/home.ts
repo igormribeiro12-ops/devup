@@ -118,12 +118,19 @@ function about(): SafeHtml {
     </section>`;
 }
 
-/** Zabbix não está no Simple Icons: um selo quadrado com "Z" no lugar. */
-const Z_MARK = html`<rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7.5 7.5h9l-9 9h9" fill="none" stroke="#050608" stroke-width="2" stroke-linecap="square"/>`;
+/** Marcas que não estão no Simple Icons, desenhadas aqui em formas simples. */
+const OWN_MARKS: Readonly<Record<string, SafeHtml>> = {
+  /** Os quatro quadrados da Microsoft. */
+  Microsoft: html`<path d="M0 0h11.377v11.372H0zm12.623 0H24v11.372H12.623zM0 12.623h11.377V24H0zm12.623 0H24V24H12.623z"/>`,
+  /** Selo quadrado com "Z". */
+  Zabbix: html`<rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7.5 7.5h9l-9 9h9" fill="none" stroke="#050608" stroke-width="2" stroke-linecap="square"/>`,
+  /** O retângulo da HPE. */
+  HPE: html`<rect x="1.5" y="6.5" width="21" height="11" fill="none" stroke="currentColor" stroke-width="2.4"/>`,
+};
 
 function techItem(name: string): SafeHtml {
   const d = TECH_LOGOS[name];
-  const mark = d ? html`<path d="${d}"/>` : name === "Zabbix" ? Z_MARK : null;
+  const mark = d ? html`<path d="${d}"/>` : (OWN_MARKS[name] ?? null);
   return html`<li>${mark ? html`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">${mark}</svg>` : null}<span>${name}</span></li>`;
 }
 
@@ -383,9 +390,9 @@ const JSON_LD = {
 export function renderHome(): RenderedPage {
   return {
     head: renderHead({
-      title: "DevUp | Sistemas, IA, automação e sites para empresas",
+      title: "DevUp | Criação de sites e sistemas em Canaã dos Carajás e Parauapebas",
       description:
-        "Sistemas web sob medida, inteligência artificial, automação de processos e criação de sites para empresas. Fale direto com quem desenvolve pelo WhatsApp.",
+        "Sistemas web sob medida, inteligência artificial, automação, cibersegurança e criação de sites para empresas em Canaã dos Carajás e Parauapebas. Fale direto com quem desenvolve pelo WhatsApp.",
       path: "/",
       jsonLd: JSON_LD,
     }),

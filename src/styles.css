@@ -515,7 +515,7 @@ main { position: relative; z-index: 1; overflow-x: clip; }
   font: 600 clamp(1.15rem, 1.8vw, 1.6rem)/1 var(--display); letter-spacing: -0.03em;
   color: var(--muted); white-space: nowrap; transition: color .3s;
 }
-.tech-list svg { width: clamp(30px, 3vw, 42px); height: auto; flex: none; }
+.tech-list svg { width: auto; height: clamp(28px, 2.6vw, 34px); aspect-ratio: 1; flex: none; }
 .tech-list li:hover { color: var(--ink); }
 .tech-marquee:hover .tech-list { animation-play-state: paused; }
 @keyframes tech-scroll { to { transform: translateX(-100%); } }
