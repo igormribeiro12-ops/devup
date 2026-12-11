@@ -41,6 +41,23 @@ function prerender(): Plugin {
   };
 }
 
+/**
+ * Servidor MCP (public/mcp.php): gera o Server Card em /.well-known/mcp/server-card.json e o
+ * mcp-data.json que o PHP lê, ambos a partir de src/mcp.ts. Só existe no build (dist/).
+ */
+function mcpFiles(): Plugin {
+  return {
+    name: "devup:mcp",
+    apply: "build",
+    async generateBundle() {
+      const mcp = await import("./src/mcp");
+      const json = (value: unknown): string => `${JSON.stringify(value, null, 2)}\n`;
+      this.emitFile({ type: "asset", fileName: mcp.MCP_SERVER_CARD_PATH, source: json(mcp.serverCard()) });
+      this.emitFile({ type: "asset", fileName: mcp.MCP_DATA_PATH, source: json(await mcp.mcpData()) });
+    },
+  };
+}
+
 /** Mesmos cabeçalhos de segurança da Vercel, aplicados no `npm run preview`. */
 function productionHeaders(): Record<string, string> {
   const config = JSON.parse(readFileSync(resolve(root, "vercel.json"), "utf8")) as {
@@ -56,7 +73,7 @@ function productionHeaders(): Record<string, string> {
 }
 
 export default defineConfig({
-  plugins: [prerender()],
+  plugins: [prerender(), mcpFiles()],
   build: {
     outDir: "dist",
     emptyOutDir: true,

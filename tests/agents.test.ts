@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { registerWebMcp, TOOLS, type WebMcpTool } from "../src/client/webmcp";
 import { PAGES } from "../src/render/pages";
+import { MCP_PROTOCOL_VERSIONS, mcpData, serverCard } from "../src/mcp";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const read = (file: string): string => readFileSync(`${root}${file}`, "utf8");
@@ -85,5 +86,41 @@ describe("WebMCP", () => {
     const tool = TOOLS.find((t) => t.name === "link_orcamento_whatsapp");
     const result = await tool?.execute({ necessidade: 42 });
     expect(result?.content[0]?.text).toContain("necessidade");
+  });
+});
+
+describe("servidor MCP e Server Card", () => {
+  const card = serverCard();
+
+  it("o Server Card tem nome, versão, endpoint absoluto e capacidades", () => {
+    expect(card["serverInfo"]).toMatchObject({ name: expect.any(String), version: expect.stringMatching(/^\d+\.\d+\.\d+$/) });
+    expect(card["transport"]).toEqual({ type: "streamable-http", endpoint: "https://devupsolutions.com.br/mcp" });
+    expect(card["capabilities"]).toEqual({ tools: { listChanged: false } });
+    expect(MCP_PROTOCOL_VERSIONS).toContain(card["protocolVersion"]);
+  });
+
+  it("anuncia as mesmas ferramentas do WebMCP, sem a função execute", () => {
+    const tools = card["tools"] as Record<string, unknown>[];
+    expect(tools.map((t) => t["name"])).toEqual(TOOLS.map((t) => t.name));
+    for (const t of tools) expect(t["execute"]).toBeUndefined();
+  });
+
+  it("mcp-data.json traz as respostas fixas e as ferramentas que o mcp.php conhece", async () => {
+    const data = (await mcpData()) as { results: Record<string, string>; tools: { name: string }[]; whatsappNumber: string };
+    expect(Object.keys(data.results).sort()).toEqual(["contato_devup", "listar_solucoes"]);
+    expect(JSON.parse(data.results["contato_devup"] ?? "{}")).toMatchObject({ cnpj: "69.571.320/0001-06" });
+    expect(data.whatsappNumber).toBe("5594991067008");
+    const php = read("public/mcp.php");
+    for (const t of data.tools) expect(Object.keys(data.results).includes(t.name) || php.includes(`'${t.name}'`)).toBe(true);
+  });
+
+  it("o .htaccess leva /mcp ao mcp.php e bloqueia o mcp-data.json", () => {
+    const htaccess = read("deploy/hostinger/.htaccess");
+    expect(htaccess).toContain("RewriteRule ^mcp/?$ mcp.php [L]");
+    expect(htaccess).toContain("RewriteRule ^mcp-data\\.json$ - [F,L]");
+  });
+
+  it("llms.txt aponta para o Server Card", () => {
+    expect(read("public/llms.txt")).toContain("https://devupsolutions.com.br/.well-known/mcp/server-card.json");
   });
 });

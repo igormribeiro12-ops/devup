@@ -10,7 +10,7 @@ import { INVISIBLE_RANGES } from "../src/lib/sanitize";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const SCAN = ["src", "tests", "public", "index.html", "politica-de-privacidade.html", "termos-de-uso.html", "404.html", "vite.config.ts", "vercel.json", "package.json", "tsconfig.json"];
-const TEXT = /\.(ts|html|css|json|txt|xml|svg)$/;
+const TEXT = /\.(ts|html|css|json|txt|xml|svg|php)$/;
 
 function files(path: string): string[] {
   if (statSync(path).isDirectory()) return readdirSync(path).flatMap((name) => files(join(path, name)));

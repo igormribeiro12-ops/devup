@@ -41,3 +41,8 @@ Conversa, planejamento (funcionalidades, estrutura, tecnologia, prazo e investim
 - [Contato](https://devupsolutions.com.br/contato): WhatsApp e Instagram.
 - [Política de privacidade](https://devupsolutions.com.br/politica-de-privacidade): como o site trata as informações dos visitantes.
 - [Termos de uso](https://devupsolutions.com.br/termos-de-uso): regras de uso do site.
+
+## Para agentes de IA
+
+- Servidor MCP (só leitura, sem login): https://devupsolutions.com.br/mcp. Server Card: https://devupsolutions.com.br/.well-known/mcp/server-card.json
+- Ferramentas: listar_solucoes, contato_devup e link_orcamento_whatsapp (monta o link; não envia mensagens). As mesmas ferramentas ficam disponíveis por WebMCP nas páginas do site.
