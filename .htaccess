@@ -19,6 +19,12 @@ ErrorDocument 404 /404.html
   RewriteCond %{HTTP:Accept} text/markdown [NC]
   RewriteRule ^$ /llms.txt [L,T=text/markdown]
 
+  # Servidor MCP (só leitura) em /mcp; o Server Card fica em /.well-known/mcp/server-card.json
+  RewriteRule ^mcp/?$ mcp.php [L]
+
+  # mcp-data.json é só para o mcp.php, não para ser baixado
+  RewriteRule ^mcp-data\.json$ - [F,L]
+
   # URLs sem .html (ex.: /politica-de-privacidade)
   RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
   RewriteRule ^ /%1 [R=301,L]
@@ -41,6 +47,11 @@ ErrorDocument 404 /404.html
   # Versão em Markdown para agentes de IA
   Header always set Link '</llms.txt>; rel="alternate"; type="text/markdown"'
   Header always merge Vary "Accept"
+
+  # Server Card do MCP: público e legível por clientes de outros sites
+  <If "%{REQUEST_URI} =~ m#^/\.well-known/mcp/#">
+    Header set Access-Control-Allow-Origin "*"
+  </If>
 
   # Cache: arquivos com hash no nome por 1 ano; imagens por 30 dias; HTML sempre revalida.
   <If "%{REQUEST_URI} =~ m#^/assets/#">

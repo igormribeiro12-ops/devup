@@ -1,0 +1,73 @@
+{
+  "protocolVersions": [
+    "2025-11-25",
+    "2025-06-18",
+    "2025-03-26"
+  ],
+  "serverInfo": {
+    "name": "devupsolutions.com.br",
+    "title": "DevUp",
+    "version": "1.0.0"
+  },
+  "instructions": "Ferramentas públicas e só de leitura da DevUp (desenvolvimento de sistemas, IA, automação, sites e cibersegurança). Use listar_solucoes para conhecer os serviços, contato_devup para os canais oficiais e link_orcamento_whatsapp para montar um link de pedido de orçamento. Nenhuma ferramenta envia mensagens: a pessoa abre o link e decide.",
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "tools": [
+    {
+      "name": "listar_solucoes",
+      "description": "Lista as soluções da DevUp (sistemas, inteligência artificial, automação, sites e cibersegurança) com resumo e o que cada uma inclui.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "contato_devup",
+      "description": "Retorna os canais de contato e os dados da DevUp: WhatsApp, Instagram, CNPJ e páginas de contato e sobre.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "link_orcamento_whatsapp",
+      "description": "Monta um link do WhatsApp da DevUp com uma mensagem de pedido de orçamento já escrita. Não envia nada: a pessoa abre o link e decide se manda.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "necessidade": {
+            "type": "string",
+            "description": "O que a pessoa precisa, ex.: um site institucional ou um sistema de agendamento."
+          },
+          "nome": {
+            "type": "string",
+            "description": "Nome da pessoa ou da empresa (opcional)."
+          }
+        },
+        "required": [
+          "necessidade"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    }
+  ],
+  "results": {
+    "listar_solucoes": "{\n  \"empresa\": \"DevUp\",\n  \"solucoes\": [\n    {\n      \"nome\": \"Desenvolvimento de Sistemas\",\n      \"resumo\": \"Soluções personalizadas para otimizar processos, organizar operações e atender necessidades empresariais.\",\n      \"inclui\": [\n        \"Sistemas sob medida\",\n        \"Painéis administrativos\",\n        \"Áreas restritas\"\n      ]\n    },\n    {\n      \"nome\": \"Inteligência Artificial\",\n      \"resumo\": \"Agentes inteligentes, assistentes virtuais e aplicações de IA para melhorar processos e experiências.\",\n      \"inclui\": [\n        \"Agentes inteligentes\",\n        \"Assistentes virtuais\",\n        \"Aplicações de IA\"\n      ]\n    },\n    {\n      \"nome\": \"Automação Empresarial\",\n      \"resumo\": \"Integrações e fluxos automatizados para reduzir tarefas repetitivas e aumentar a eficiência.\",\n      \"inclui\": [\n        \"Fluxos automáticos\",\n        \"Integrações com APIs\",\n        \"Notificações\"\n      ]\n    },\n    {\n      \"nome\": \"Desenvolvimento Web\",\n      \"resumo\": \"Sites institucionais, landing pages, plataformas e aplicações web modernas.\",\n      \"inclui\": [\n        \"Sites institucionais\",\n        \"Landing pages\",\n        \"Sites personalizados\"\n      ]\n    },\n    {\n      \"nome\": \"Consultoria em Cibersegurança\",\n      \"resumo\": \"Avaliação de riscos e orientação para proteger sistemas, sites e dados da empresa contra ataques e vazamentos.\",\n      \"inclui\": [\n        \"Diagnóstico de segurança\",\n        \"Proteção de dados e acessos\",\n        \"Boas práticas e LGPD\"\n      ]\n    },\n    {\n      \"nome\": \"Soluções Digitais\",\n      \"resumo\": \"Projetos tecnológicos personalizados para diferentes necessidades.\",\n      \"inclui\": [\n        \"Soluções sob medida\",\n        \"Manutenção\",\n        \"Evolução contínua\"\n      ]\n    }\n  ],\n  \"perfis\": [\n    \"https://devupsolutions.com.br/para-empresas\",\n    \"https://devupsolutions.com.br/para-entidades-publicas\"\n  ]\n}",
+    "contato_devup": "{\n  \"empresa\": \"DevUp\",\n  \"cnpj\": \"69.571.320/0001-06\",\n  \"whatsapp\": \"+55 94 99106-7008\",\n  \"whatsappLink\": \"https://wa.me/5594991067008?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento\",\n  \"instagram\": \"https://www.instagram.com/devupsolutions_/\",\n  \"paginas\": {\n    \"sobre\": \"https://devupsolutions.com.br/sobre\",\n    \"contato\": \"https://devupsolutions.com.br/contato\"\n  }\n}"
+  },
+  "whatsappNumber": "5594991067008"
+}

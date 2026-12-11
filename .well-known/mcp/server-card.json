@@ -1,0 +1,76 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-11-25",
+  "serverInfo": {
+    "name": "devupsolutions.com.br",
+    "title": "DevUp",
+    "version": "1.0.0"
+  },
+  "description": "Sistemas web sob medida, inteligência artificial, automação de processos, cibersegurança e criação de sites para empresas e entidades públicas.",
+  "iconUrl": "https://devupsolutions.com.br/img/logo-d.svg",
+  "documentationUrl": "https://devupsolutions.com.br/llms.txt",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://devupsolutions.com.br/mcp"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "authentication": {
+    "required": false
+  },
+  "instructions": "Ferramentas públicas e só de leitura da DevUp (desenvolvimento de sistemas, IA, automação, sites e cibersegurança). Use listar_solucoes para conhecer os serviços, contato_devup para os canais oficiais e link_orcamento_whatsapp para montar um link de pedido de orçamento. Nenhuma ferramenta envia mensagens: a pessoa abre o link e decide.",
+  "tools": [
+    {
+      "name": "listar_solucoes",
+      "description": "Lista as soluções da DevUp (sistemas, inteligência artificial, automação, sites e cibersegurança) com resumo e o que cada uma inclui.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "contato_devup",
+      "description": "Retorna os canais de contato e os dados da DevUp: WhatsApp, Instagram, CNPJ e páginas de contato e sobre.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "link_orcamento_whatsapp",
+      "description": "Monta um link do WhatsApp da DevUp com uma mensagem de pedido de orçamento já escrita. Não envia nada: a pessoa abre o link e decide se manda.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "necessidade": {
+            "type": "string",
+            "description": "O que a pessoa precisa, ex.: um site institucional ou um sistema de agendamento."
+          },
+          "nome": {
+            "type": "string",
+            "description": "Nome da pessoa ou da empresa (opcional)."
+          }
+        },
+        "required": [
+          "necessidade"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    }
+  ]
+}
